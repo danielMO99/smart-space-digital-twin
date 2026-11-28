@@ -297,7 +297,11 @@ def create_app(config_path=None, *, replay_session=None):
     async def runtime():
         if replay_session is not None:
             return replay_session.snapshot()
-        return {"mode": app.state.source_mode}
+        consumer = getattr(app.state.hub, "consumer", None)
+        result = {"mode": app.state.source_mode}
+        if app.state.source_mode == "ld2450":
+            result["acquisition_mode"] = None if consumer is None else consumer.mode
+        return result
 
     @app.post("/api/replay/start")
     async def start_replay():

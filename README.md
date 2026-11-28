@@ -1,7 +1,7 @@
 # Smart Space Digital Twin
 
 Gemelo digital 2D: LD2450 → ESP32/ESPHome → MQTT → FastAPI → WebSocket → SVG.
-Estado consolidado hasta **P1.2a**. Funciona también con simulación y replay aislado,
+Implementado hasta **P1.3a** (consolidación funcional del frontend; validación manual pendiente antes de publicar estos cambios). Funciona también con simulación y replay aislado,
 sin radar, ESP32 ni Raspberry Pi. Un productor y un worker por instancia.
 
 ## Qué está implementado
@@ -13,9 +13,9 @@ sin radar, ESP32 ni Raspberry Pi. Un productor y un worker por instancia.
 - Frontend SVG y contexto de reproducción; `/health` conserva su contrato anterior.
 
 La precisión física multiobjetivo, comparación UART independiente y calibración siguen
-pendientes. Los controles/textos de simulador que aparecen en modo directo son una
-incidencia de P1.3; no significa que los datos directos se conviertan en simulación.
-No se incluyen P1.2b, P1.3 ni P2.
+pendientes. El panel P1.2b y la fuente/controles por modo de P1.3a están implementados.
+Procedimiento aislado y límites: [Frontend P1.3a](docs/frontend-functional-p13a.md).
+No se incluyen P1.3b, P1.3c ni P2.
 
 ## Instalación reproducible en Windows
 
@@ -90,7 +90,7 @@ las capturas físicas y los resultados locales se excluyen deliberadamente.
 
 ```powershell
 & $python -m pytest -q
-node --test tests/frontend.test.mjs
+node --test tests/frontend.test.mjs tests/diagnostics.test.mjs tests/runtime.test.mjs
 $env:SMARTSPACE_TEST_MOSQUITTO = $mosquitto
 & $python -m pytest -m mqtt -q
 git diff --check

@@ -62,6 +62,12 @@ class Evidence:
             stream.close()
 
 
+def provenance(metadata):
+    """Only explicit evidence metadata identifies physical or synthetic data."""
+    kind = metadata.get("evidence_kind")
+    return kind if kind in ("synthetic", "physical_capture") else "unknown"
+
+
 class ReplaySession:
     def __init__(self, capture, broker, *, capture_name, evidence=None, speed="1",
                  start_delay=3.0, manual_start=False, policy=None, acquisition="legacy", ws_hz=10, allow_unknown_retain=False):
@@ -89,8 +95,7 @@ class ReplaySession:
         self.summary = None
         self.state = dict(mode="replay", capture_name=Path(capture_name).name,
                           source_sha256=capture.sha256, speed=self.speed,
-                          evidence_kind="synthetic" if capture.records[0]["metadata"].get(
-                              "evidence_kind") == "synthetic" else "physical_capture",
+                          evidence_kind=provenance(capture.records[0]["metadata"]),
                           phase="waiting", consumer_received=0, consumer_errors=0,
                           consumer_connected=False, states_generated=0,
                           states_with_targets=0, max_targets=0, observed_slots=[])

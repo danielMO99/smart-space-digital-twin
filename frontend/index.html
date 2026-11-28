@@ -21,7 +21,7 @@
       <p class="muted">Cuadrícula: 1 m · X → · Y ↑ · Coordenadas globales</p>
       <div class="legend"><span class="radar-key">◆ Radar</span><span class="t1">● Objetivo 1</span><span class="t2">● Objetivo 2</span><span class="t3">● Objetivo 3</span></div>
     </section>
-    <aside class="panel"><p class="eyebrow" id="source">TELEMETRÍA</p><h2>Objetivos <span id="count">0 / 3</span></h2><div class="simulation-controls">
+    <aside class="panel"><p class="eyebrow" id="source">FUENTE / PENDIENTE</p><h2>Objetivos <span id="count">— / 3</span></h2><p id="telemetry" role="status">Sin datos válidos actuales</p><div id="simulation-controls" class="simulation-controls" hidden>
   <h3>Control de simulación</h3>
 
   <div class="control-buttons">
@@ -38,28 +38,6 @@
   <label for="target-count">
     Número de objetivos simulados
   </label>
-
-  <div class="visibility-controls">
-  <h3>Objetivos visibles</h3>
-
-  <label>
-    <input type="checkbox" class="target-visibility"
-           value="1" checked>
-    Objetivo 1
-  </label>
-
-  <label>
-    <input type="checkbox" class="target-visibility"
-           value="2" checked>
-    Objetivo 2
-  </label>
-
-  <label>
-    <input type="checkbox" class="target-visibility"
-           value="3" checked>
-    Objetivo 3
-  </label>
-</div>
 
   <select id="target-count">
     <option value="0">0 objetivos</option>
@@ -83,7 +61,29 @@
   <p id="simulation-status" role="status">
     Simulación en ejecución
   </p>
-</div><div id="targets"></div><p class="muted">Velocidad radial: + se aleja del radar; − se acerca. Los números son slots, no identidades de personas.</p><hr><p>Último timestamp recibido</p><time id="timestamp">Sin datos</time><p id="radar-info" class="muted"></p><p id="notice" role="status"></p></aside>
+</div>  <div class="visibility-controls">
+  <h3>Objetivos visibles</h3>
+
+  <label>
+    <input type="checkbox" class="target-visibility"
+           value="1" checked>
+    Objetivo 1
+  </label>
+
+  <label>
+    <input type="checkbox" class="target-visibility"
+           value="2" checked>
+    Objetivo 2
+  </label>
+
+  <label>
+    <input type="checkbox" class="target-visibility"
+           value="3" checked>
+    Objetivo 3
+  </label>
+</div>
+
+<p id="visibility-summary" class="muted"></p><div id="targets"></div><p class="muted">Velocidad radial: + se aleja del radar; − se acerca. Los números son slots, no identidades de personas.</p><hr><p>Timestamp del último estado recibido (puede ser histórico)</p><time id="timestamp">Sin datos</time><p id="radar-info" class="muted"></p><p id="notice" role="status"></p></aside>
   </main>
   <details id="diagnostics" class="panel diagnostics"><summary>Diagnóstico del sensor · esperando respuesta</summary></details>
 </body>

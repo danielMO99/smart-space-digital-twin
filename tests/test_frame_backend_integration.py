@@ -43,7 +43,10 @@ def test_atomic_mqtt_websocket_invalid_silence_recovery_and_load(tmp_path):
                 report = copy.deepcopy(EXAMPLES[count]['payload'])
                 report.update(seq=seq, selected_seq=seq, rx_us=seq*100000)
                 publisher.publish(FRAME_TOPIC, json.dumps(report).encode(), qos=1)
-                wait_until(lambda: session.consumer.normalizer.counters['accepted'] == seq)
+                # accepted is incremented before the callback publishes to StateHub.
+                # Wait for both observable effects, not the intermediate counter.
+                wait_until(lambda: session.consumer.normalizer.counters['accepted'] == seq
+                           and hub.latest['acquisition']['report'] == report)
                 assert hub.latest['acquisition']['report'] == report
                 return report
             with client.websocket_connect('/ws') as first, client.websocket_connect('/ws') as second:

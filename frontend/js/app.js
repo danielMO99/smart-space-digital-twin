@@ -18,6 +18,7 @@ function updateSimulationControls(paused) {
 let controlBusy = false;
 
 async function loadSimulationStatus() {
+  if (runtimeMode !== 'simulator' || controlBusy) return;
   controlBusy = true;
   pauseBtn.disabled = resumeBtn.disabled = true;
   targetCountSelect.disabled = true;
@@ -48,7 +49,7 @@ async function loadSimulationStatus() {
 }
 
 async function controlSimulation(action) {
-  if (controlBusy) return;
+  if (controlBusy || runtimeMode !== 'simulator') return;
   controlBusy = true;
   pauseBtn.disabled = true;
   resumeBtn.disabled = true;
@@ -88,13 +89,16 @@ pauseBtn.addEventListener("click", () => {
 resumeBtn.addEventListener("click", () => {
   controlSimulation("resume");
 });
+import {runtimeView, presentation} from './runtime.mjs';
+import {poll} from './diagnostics.mjs';
 import { project, signedSpeed, socketUrl, validFrame } from './geometry.mjs';
 const $ = id => document.getElementById(id);
 const colors = ['#6ce5cf', '#ffca76', '#b7a0ff'];
 const svg = $('floor');
 const slots = [];
 let config, socket, retry, stopped = false, delay = 1000, lastArrival = 0;
-let runtimeMode = 'simulator';
+let runtimeMode = 'unknown', currentFrame = null, roomRetry;
+let streamCurrent = false;
 function status(text, state) { $('connection').textContent = text; $('connection').dataset.state = state; document.body.classList.toggle('stale', state !== 'live'); }
 function node(tag, attrs, parent = svg, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -109,8 +113,6 @@ function setup() {
   $('room-name').textContent = room.name;
   $('dimensions').textContent = `${room.width_m} × ${room.length_m} m`;
   $('radar-info').textContent = `Radar ${radar.model} · (${radar.position.x_m}, ${radar.position.y_m}) m`;
-  $('source').textContent = config.simulation.enabled ? 'FUENTE / SIMULADOR' : 'FUENTE / EN ESPERA';
-  if (runtimeMode === 'replay') $('source').textContent = 'FUENTE / REPRODUCCIÓN MQTT';
   node('rect', {width:w, height:h, fill:'#0b1625', stroke:'#68819a', 'stroke-width':2});
   for (let x = 0; x <= room.width_m; x++) {
     node('line', {x1:x*100, x2:x*100, y1:0, y2:h, stroke:'#263b51'});
@@ -150,11 +152,16 @@ document.querySelectorAll(".target-visibility")
       } else {
         visibleTargets.delete(slot);
       }
+      render(currentFrame);
     });
   });
   
 function render(frame) {
-  const targets = new Map(frame.targets.map(target => [target.slot, target]));
+  const view = presentation(frame, visibleTargets);
+  const targets = new Map(view.targets.map(target => [target.slot, target]));
+  $('telemetry').textContent = view.telemetry;
+  $('visibility-summary').textContent = `${view.onMap} en plano · ${view.outside} fuera de habitación · ${view.hidden} ocultos por filtro`;
+
   slots.forEach(({marker, card, values, note}, index) => {
     const t = targets.get(index+1);
     card.classList.toggle('absent', !t);
@@ -171,47 +178,58 @@ function render(frame) {
       marker.setAttribute('transform', `translate(${x} ${y})`);
       values[0].textContent = `${t.x_m.toFixed(2)} m`; values[1].textContent = `${t.y_m.toFixed(2)} m`; values[2].textContent = signedSpeed(t.speed_m_s);
       note.textContent = t.inside_room ? 'Dentro de la habitación' : 'Fuera de la habitación · no representado';
-    } else { values.forEach(v => v.textContent = '—'); note.textContent = frame.acquisition ? (frame.acquisition.telemetry_status === 'fresh' ? 'Sin objetivo en el informe' : 'Sin datos válidos recientes') : 'Sin detección'; }
+    } else { values.forEach(v => v.textContent = '—'); note.textContent = view.absent; }
   });
-  $('count').textContent = `${frame.targets.length} / 3`;
-  $('timestamp').textContent = frame.timestamp;
-  $('timestamp').dateTime = frame.timestamp;
+  $('count').textContent = `${view.count ?? '—'} / 3`;
+  if (frame) {
+    $('timestamp').textContent = frame.timestamp;
+    $('timestamp').dateTime = frame.timestamp;
+  }
+}
+function clearPositions(message) {
+  currentFrame = null; streamCurrent = false; render(null);
+  $('notice').textContent = message;
+
 }
 function connect() {
   if (stopped) return;
-  status('Conectando…', 'waiting'); lastArrival = 0;
+  status('WebSocket · conectando…', 'waiting'); lastArrival = 0;
   socket = new WebSocket(socketUrl(window.location));
-  socket.onopen = () => status('Conectado · esperando datos', 'waiting');
+  socket.onopen = () => status('WebSocket conectado · esperando estados', 'waiting');
   socket.onmessage = event => {
     try {
       const frame = JSON.parse(event.data);
       if (!validFrame(frame) || frame.radar_id !== config.radar.id) throw new Error('Trama inválida');
+      currentFrame = frame; streamCurrent = true;
       render(frame); lastArrival = performance.now(); delay = 1000;
-      $('notice').textContent = frame.acquisition
-        ? (frame.acquisition.telemetry_status === 'fresh'
-          ? 'Informe completo del radar; slots sin identidad persistente. Ocupación física no confirmada.'
-          : 'Sin telemetría válida reciente; ocupación desconocida.')
-        : (frame.observation ? 'Posiciones observadas por asociación temporal; ocupación física no confirmada.' : '');
-      status(runtimeMode === 'replay' ? 'Conectado · reproducción' : 'Conectado · en directo', 'live');
+      $('notice').textContent = 'Los números son slots del radar, no identidades persistentes.';
+      status('WebSocket conectado · recibiendo estados', 'live');
     } catch { $('notice').textContent = 'Mensaje inválido descartado.'; }
   };
   socket.onerror = () => socket.close();
   socket.onclose = () => {
-    status('Desconectado · reintentando', 'error');
+    clearPositions('WebSocket interrumpido: posiciones retiradas; estado del sensor no deducible.');
+    status('WebSocket desconectado · reintentando', 'error');
     if (!stopped) { retry = setTimeout(connect, delay); delay = Math.min(delay*2, 10000); }
   };
 }
 const watchdog = setInterval(() => {
-  if (lastArrival && socket?.readyState === WebSocket.OPEN && performance.now()-lastArrival > Math.max(2000, config.simulation.update_interval_ms*5)) status('Sin datos recientes', 'stale');
+  // Browser transport timeout only; backend owns sensor freshness/health.
+  if (streamCurrent && performance.now()-lastArrival > 2000) {
+    clearPositions('Sin estados WebSocket recientes; no confirma ausencia de objetivos.');
+    status('WebSocket · sin estados recientes', 'stale');
+  }
 }, 500);
-window.addEventListener('pagehide', () => { stopped=true; clearTimeout(retry); clearInterval(watchdog); socket?.close(); });
+window.addEventListener('pagehide', () => { stopped=true; clearTimeout(retry); clearTimeout(roomRetry); clearInterval(watchdog); socket?.close(); });
 window.addEventListener('pageshow', event => { if (event.persisted) window.location.reload(); });
 async function start() {
   try {
     const response = await fetch('/api/room', {signal:AbortSignal.timeout(10000)});
     if (!response.ok) throw new Error('Configuración no disponible');
-    config = await response.json(); setup(); connect();
-  } catch { status('Error al cargar la habitación', 'error'); $('notice').textContent = 'Comprueba FastAPI y recarga la página.'; }
+    const loaded = await response.json();
+    if (stopped) return;
+    config = loaded; setup(); connect();
+  } catch { status('Error al cargar la habitación', 'error'); $('notice').textContent = 'Se reintentará cargar la habitación.'; if (!stopped) roomRetry=setTimeout(start, 2000); }
 }
 
 // --------------------------------------
@@ -226,7 +244,7 @@ const targetControlStatus =
 
 let targetBusy = false;
 async function setTargetCount(count) {
-  if (targetBusy) return;
+  if (targetBusy || runtimeMode !== 'simulator') return;
   targetBusy = true;
   targetCountSelect.disabled = true;
   targetControlStatus.textContent = "Actualizando objetivos...";
@@ -239,7 +257,7 @@ async function setTargetCount(count) {
       },
       body: JSON.stringify({
         count: count
-      })
+      }), signal: AbortSignal.timeout(10000)
     });
 
     if (!response.ok) {
@@ -309,7 +327,7 @@ speedSlider.addEventListener("input", () => {
 });
 
 async function setSimulationSpeed() {
-  if (speedBusy || speedSlider.disabled) return;
+  if (speedBusy || speedSlider.disabled || runtimeMode !== 'simulator') return;
   const value = Number(speedSlider.value);
   if (!Number.isFinite(value) || value < 0.5 || value > 3 || !Number.isInteger(value * 2)) return;
   speedBusy = true;
@@ -352,44 +370,33 @@ async function setSimulationSpeed() {
 
 speedSlider.addEventListener("change", setSimulationSpeed);
 
-// Diagnostic context only: keep rendering, stale detection and geometry unchanged.
-async function loadRuntime() {
-  const response = await fetch('/api/runtime', {cache:'no-store', signal:AbortSignal.timeout(10000)});
-  if (!response.ok) throw new Error('Estado operativo no disponible');
-  const runtime = await response.json();
-  runtimeMode = runtime.mode;
-  if (runtimeMode === 'replay') {
-    $('replay-banner').hidden = false;
-    const kind = runtime.evidence_kind === 'synthetic' ? 'FIXTURE SINTÉTICA' : 'CAPTURA REAL REPRODUCIDA';
-    $('replay-description').textContent = `${kind} · ${runtime.capture_name} · ${runtime.speed}× · Estado: ${runtime.phase} · MQTT recibidos: ${runtime.consumer_received} · Errores del consumidor: ${runtime.consumer_errors}`;
+// Independent serial polling: unavailable runtime never implies simulation.
+function showRuntime(runtime) {
+  const view = runtimeView(runtime), previousMode = runtimeMode;
+  runtimeMode = view.mode;
+  $('source').textContent = `FUENTE / ${view.label}`;
+  $('simulation-controls').hidden = !view.simulation;
+  $('replay-banner').hidden = !view.replay;
+  if (view.replay) {
+    $('replay-description').textContent = `${view.label} · ${runtime.capture_name} · ${runtime.speed}× · Estado: ${runtime.phase} · MQTT recibidos: ${runtime.consumer_received} · Errores del consumidor: ${runtime.consumer_errors}`;
     $('replay-start').disabled = runtime.phase !== 'waiting';
-    for (const id of ['pause-btn', 'resume-btn', 'target-count', 'simulation-speed']) $(id).disabled = true;
-    simulationStatus.textContent = 'Simulador desactivado durante la reproducción.';
-    speedControlStatus.textContent = 'Velocidad de replay configurada al arrancar.';
   }
-  return runtime;
+  if (view.simulation && previousMode !== 'simulator') loadSimulationStatus();
 }
+const stopRuntime = poll({url:'/api/runtime',parse:data=>{
+  if (!data || typeof data.mode !== 'string') throw Error('Runtime inválido');
+  return data;
+}, onData:showRuntime, onError:()=>showRuntime(null)});
+window.addEventListener('pagehide', stopRuntime, {once:true});
 $('replay-start').addEventListener('click', async () => {
+  if (runtimeMode !== 'replay') return;
   $('replay-start').disabled = true;
   try {
-    const response = await fetch('/api/replay/start', {method:'POST'});
+    const response = await fetch('/api/replay/start', {method:'POST',signal:AbortSignal.timeout(3000)});
     if (!response.ok) throw new Error('No se pudo iniciar');
-    await loadRuntime();
-  } catch { $('replay-description').textContent = 'No se pudo iniciar la reproducción.'; }
+  } catch { $('replay-description').textContent = 'No se pudo iniciar la reproducción. Se consultará su estado.'; }
 });
-async function bootstrap() {
-  try {
-    await loadRuntime();
-    await start();
-    if (runtimeMode !== 'replay') loadSimulationStatus();
-    else {
-      const runtimePoll = setInterval(() => loadRuntime().catch(() => {}), 1000);
-      window.addEventListener('pagehide', () => clearInterval(runtimePoll), {once:true});
-    }
-  } catch { status('Error al consultar el modo de ejecución', 'error'); }
-}
-bootstrap();
-
+start();
 
 import { mount } from './diagnostics.mjs';
 const stopDiagnostics = mount(document.getElementById('diagnostics'));

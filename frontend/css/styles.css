@@ -135,3 +135,5 @@
 .diagnostics[data-state="normal"] > summary { color:#6ce5cf; }
 .diagnostics[data-state="stale"] > summary,.diagnostics[data-state="api-error"] > summary { color:#ffca76; }
 .diagnostics p { overflow-wrap:anywhere; }
+
+[hidden] { display: none !important; }
