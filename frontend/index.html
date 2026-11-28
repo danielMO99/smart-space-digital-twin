@@ -8,20 +8,32 @@
   <script type="module" src="/static/js/app.js"></script>
 </head>
 <body>
-  <header><div><p class="eyebrow">SMART SPACE / DIGITAL TWIN</p><h1>La habitación, en tiempo real.</h1></div><p id="connection" role="status" data-state="waiting">Cargando configuración…</p></header>
-  <section id="replay-banner" class="panel" hidden aria-label="Reproducción aislada">
+  <a class="skip-link" href="#workspace">Saltar al plano y los objetivos</a>
+  <header class="app-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">⌖</span><div><h1>Smart Space <span>Digital Twin</span></h1><p class="eyebrow">MONITORIZACIÓN ESPACIAL · LD2450</p></div></div>
+    <div class="header-state"><span id="diagnostic-state" class="badge" data-state="waiting">◇ Diagnóstico pendiente</span><span id="header-connection" data-state="waiting">◇ WebSocket · conectando…</span><a href="#communications">Ver comunicaciones ↓</a></div>
+  </header>
+  <div class="source-bar"><p id="source">FUENTE / PENDIENTE</p><p id="acquisition-mode">Adquisición · desconocida</p><span id="source-context">Procedencia pendiente de confirmar</span></div>
+  <section class="kpi-grid" aria-label="Resumen operativo">
+    <article class="kpi"><h2>Objetivos detectados</h2><strong id="count">— / 3</strong><p id="count-context">Sin estado vigente</p></article>
+    <article class="kpi"><h2>MQTT · recibida</h2><strong id="kpi-mqtt">—</strong><p id="mqtt-context">No disponible</p></article>
+    <article class="kpi"><h2 id="age-label">Edad del último informe válido</h2><strong id="kpi-age">—</strong><p id="age-context">Desde recepción · no es latencia</p></article>
+    <article class="kpi"><h2>WebSocket · observada / config.</h2><strong id="kpi-ws">— / —</strong><p id="ws-context">Distribuciones del backend · Hz</p></article>
+  </section>
+  <main id="workspace" tabindex="-1">
+    <section class="panel map-panel" aria-labelledby="room-name">
+      <div class="panel-heading"><h2 id="room-name">Plano de habitación</h2><span id="dimensions"></span></div>
+      <svg id="floor" role="img" aria-labelledby="map-title map-description" preserveAspectRatio="xMidYMid meet"><title id="map-title">Plano a escala</title><desc id="map-description">Origen abajo a la izquierda. X aumenta a la derecha e Y hacia arriba. Cuadrícula de un metro.</desc></svg>
+      <p class="map-caption">Cuadrícula de 1 m · coordenadas globales · escala métrica</p><p id="telemetry" class="telemetry-note" role="status">Sin datos válidos actuales</p><p id="visibility-summary" class="muted"></p>
+      <div class="legend"><span class="radar-key">◆ Radar</span><span class="t1">● Slot 1</span><span class="t2">● Slot 2</span><span class="t3">● Slot 3</span></div>
+    </section>
+    <aside class="side-panel" aria-label="Objetivos y controles"><section class="panel targets-panel"><div class="panel-heading"><h2>Objetivos</h2><span class="muted">3 slots disponibles</span></div><div id="targets"></div><p class="muted target-help">Velocidad radial: + se aleja; − se acerca. Los slots no son identidades persistentes.</p><details class="field-help"><summary>Cómo leer la resolución</summary><p>Campo comunicado por el radar en mm, cuando está disponible. No es una medida de precisión ni una incertidumbre de la posición.</p></details></section>
+    <section class="panel controls-panel" aria-label="Controles y filtros">  <section id="replay-banner" class="panel" hidden aria-label="Reproducción aislada">
     <strong>REPRODUCCIÓN AISLADA · SIN RADAR FÍSICO</strong>
     <p id="replay-description" role="status"></p>
     <button id="replay-start" type="button">Iniciar reproducción</button>
   </section>
-  <main>
-    <section class="panel map-panel" aria-labelledby="room-name">
-      <div class="panel-heading"><h2 id="room-name">Plano de habitación</h2><span id="dimensions"></span></div>
-      <svg id="floor" role="img" aria-labelledby="map-title map-description" preserveAspectRatio="xMidYMid meet"><title id="map-title">Plano a escala</title><desc id="map-description">Origen abajo a la izquierda. X aumenta a la derecha e Y hacia arriba. Cuadrícula de un metro.</desc></svg>
-      <p class="muted">Cuadrícula: 1 m · X → · Y ↑ · Coordenadas globales</p>
-      <div class="legend"><span class="radar-key">◆ Radar</span><span class="t1">● Objetivo 1</span><span class="t2">● Objetivo 2</span><span class="t3">● Objetivo 3</span></div>
-    </section>
-    <aside class="panel"><p class="eyebrow" id="source">FUENTE / PENDIENTE</p><h2>Objetivos <span id="count">— / 3</span></h2><p id="telemetry" role="status">Sin datos válidos actuales</p><div id="simulation-controls" class="simulation-controls" hidden>
+<div id="simulation-controls" class="simulation-controls" hidden>
   <h3>Control de simulación</h3>
 
   <div class="control-buttons">
@@ -62,29 +74,42 @@
     Simulación en ejecución
   </p>
 </div>  <div class="visibility-controls">
-  <h3>Objetivos visibles</h3>
+  <h3>Visibilidad en el plano</h3>
 
   <label>
     <input type="checkbox" class="target-visibility"
            value="1" checked>
-    Objetivo 1
+    Slot 1
   </label>
 
   <label>
     <input type="checkbox" class="target-visibility"
            value="2" checked>
-    Objetivo 2
+    Slot 2
   </label>
 
   <label>
     <input type="checkbox" class="target-visibility"
            value="3" checked>
-    Objetivo 3
+    Slot 3
   </label>
 </div>
 
-<p id="visibility-summary" class="muted"></p><div id="targets"></div><p class="muted">Velocidad radial: + se aleja del radar; − se acerca. Los números son slots, no identidades de personas.</p><hr><p>Timestamp del último estado recibido (puede ser histórico)</p><time id="timestamp">Sin datos</time><p id="radar-info" class="muted"></p><p id="notice" role="status"></p></aside>
+</section></aside>
   </main>
-  <details id="diagnostics" class="panel diagnostics"><summary>Diagnóstico del sensor · esperando respuesta</summary></details>
+  <section id="communications" class="panel communications" aria-labelledby="communications-title">
+    <div class="panel-heading"><h2 id="communications-title">Comunicaciones</h2><span class="muted">Estados independientes</span></div>
+    <dl class="communication-grid">
+      <div><dt>Servicio backend</dt><dd id="service-state" data-state="waiting">◇ Sin confirmar</dd></div>
+      <div><dt>WebSocket · navegador</dt><dd id="connection" data-state="waiting" role="status">◇ Conectando…</dd></div>
+      <div><dt>API de diagnóstico</dt><dd id="api-state" data-state="waiting">◇ Consultando…</dd></div>
+      <div><dt>MQTT · backend–broker</dt><dd id="mqtt-state" data-state="waiting">◇ Sin confirmar</dd></div>
+      <div><dt>Telemetría · adquisición</dt><dd id="freshness-state" data-state="waiting">◇ Sin confirmar</dd></div>
+    </dl>
+    <p class="muted">La conexión del backend al broker no confirma conectividad física del ESP32.</p>
+    <p id="notice" role="status"></p>
+  </section>
+  <details id="diagnostics" class="panel diagnostics" open><summary>Diagnóstico del sensor · esperando respuesta</summary></details>
+  <footer><p id="radar-info"></p><p>Último estado recibido · puede ser histórico<br><time id="timestamp">Sin datos</time></p></footer>
 </body>
 </html>

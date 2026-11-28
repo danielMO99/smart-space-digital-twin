@@ -91,15 +91,16 @@ resumeBtn.addEventListener("click", () => {
 });
 import {runtimeView, presentation} from './runtime.mjs';
 import {poll} from './diagnostics.mjs';
-import { project, signedSpeed, socketUrl, validFrame } from './geometry.mjs';
+import { project, socketUrl, validFrame } from './geometry.mjs';
 const $ = id => document.getElementById(id);
-const colors = ['#6ce5cf', '#ffca76', '#b7a0ff'];
+import {slotView, setText} from './design.mjs';
+const colors = [1,2,3].map(i=>getComputedStyle(document.documentElement).getPropertyValue(`--slot${i}`).trim());
 const svg = $('floor');
 const slots = [];
 let config, socket, retry, stopped = false, delay = 1000, lastArrival = 0;
 let runtimeMode = 'unknown', currentFrame = null, roomRetry;
 let streamCurrent = false;
-function status(text, state) { $('connection').textContent = text; $('connection').dataset.state = state; document.body.classList.toggle('stale', state !== 'live'); }
+function status(text, state) { const label=`${state==='live'?'●':state==='error'?'×':'◇'} ${text}`; setText($('connection'),label); setText($('header-connection'),label); $('connection').dataset.state = $('header-connection').dataset.state = state; }
 function node(tag, attrs, parent = svg, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
@@ -109,33 +110,35 @@ function node(tag, attrs, parent = svg, text) {
 function setup() {
   const { room, radar } = config;
   const w = room.width_m * 100, h = room.length_m * 100;
-  svg.setAttribute('viewBox', `-45 -30 ${w + 75} ${h + 75}`);
+  svg.setAttribute('viewBox', `-55 -35 ${w + 90} ${h + 95}`);
   $('room-name').textContent = room.name;
   $('dimensions').textContent = `${room.width_m} × ${room.length_m} m`;
   $('radar-info').textContent = `Radar ${radar.model} · (${radar.position.x_m}, ${radar.position.y_m}) m`;
   node('rect', {width:w, height:h, fill:'#0b1625', stroke:'#68819a', 'stroke-width':2});
   for (let x = 0; x <= room.width_m; x++) {
     node('line', {x1:x*100, x2:x*100, y1:0, y2:h, stroke:'#263b51'});
-    node('text', {x:x*100, y:h+25, 'text-anchor':'middle', 'font-size':12}, svg, x);
+    node('text', {x:x*100, y:h+25, 'text-anchor':'middle', 'font-size':18}, svg, x);
   }
   for (let y = 0; y <= room.length_m; y++) {
     const sy = project(0,y,room)[1];
     node('line', {x1:0, x2:w, y1:sy, y2:sy, stroke:'#263b51'});
-    node('text', {x:-14, y:sy+4, 'text-anchor':'end', 'font-size':12}, svg, y);
+    node('text', {x:-14, y:sy+4, 'text-anchor':'end', 'font-size':18}, svg, y);
   }
+  node('text', {x:w/2,y:h+48,'text-anchor':'middle','font-size':18}, svg, 'X (m) →');
+  node('text', {x:-35,y:-15,'font-size':18}, svg, 'Y (m) ↑');
   const [rx, ry] = project(radar.position.x_m, radar.position.y_m, room);
   node('path', {d:`M ${rx} ${ry-9} l 9 9 -9 9 -9 -9 Z`, fill:'#d4e3f4'});
-  node('text', {x:rx+15,y:ry+4,'font-size':12},svg,'Radar');
+  node('text', {x:rx+15,y:ry+4,'font-size':18},svg,'Radar');
   const markers = node('g', {id:'markers'});
   for (let i = 1; i <= 3; i++) {
     const marker = node('g', {display:'none'}, markers);
-    node('circle', {r:12, fill:colors[i-1], stroke:'#0b1220','stroke-width':2}, marker);
-    const label = node('text', {'text-anchor':'middle', y:4,'font-size':12,'font-weight':700}, marker, i);
+    node('circle', {r:14, fill:colors[i-1], stroke:'#0b1220','stroke-width':2}, marker);
+    const label = node('text', {'text-anchor':'middle', y:4,'font-size':18,'font-weight':700}, marker, i);
     label.style.fill = '#0b1220';
     const card = document.createElement('article'); card.className = `target t${i} absent`;
-    card.innerHTML = `<h3>Objetivo ${i}</h3><div class="metrics"><span>X: <b>—</b></span><span>Y: <b>—</b></span><span>vᵣ: <b>—</b></span></div><p class="muted">Sin detección</p>`;
+    card.innerHTML = `<div class="target-heading"><h3>Slot ${i}</h3><span class="slot-status">◇ Posición desconocida</span></div><div class="metrics"><span>X <b>—</b></span><span>Y <b>—</b></span><span>vᵣ <b>—</b></span><span>Resolución <b>—</b></span></div><p class="muted">Sin posición válida actual</p>`;
     $('targets').append(card);
-    slots.push({marker, card, values:card.querySelectorAll('b'), note:card.querySelector('p')});
+    slots.push({marker, card, values:card.querySelectorAll('b'), note:card.querySelector('p'), detection:card.querySelector('.slot-status')});
   }
 }
 
@@ -159,13 +162,19 @@ document.querySelectorAll(".target-visibility")
 function render(frame) {
   const view = presentation(frame, visibleTargets);
   const targets = new Map(view.targets.map(target => [target.slot, target]));
-  $('telemetry').textContent = view.telemetry;
+  setText($('telemetry'),view.telemetry);
+  setText($('count-context'),frame?.source==='simulator'?'Datos sintéticos · no ocupación física':runtimeMode==='replay'?'Slots de la reproducción':view.count===null?'Sin posiciones válidas actuales':'Slots del estado vigente · no personas');
   $('visibility-summary').textContent = `${view.onMap} en plano · ${view.outside} fuera de habitación · ${view.hidden} ocultos por filtro`;
 
-  slots.forEach(({marker, card, values, note}, index) => {
+  slots.forEach(({marker, card, values, note, detection}, index) => {
     const t = targets.get(index+1);
     card.classList.toggle('absent', !t);
-    card.hidden = !visibleTargets.has(index + 1);
+    const visible = visibleTargets.has(index + 1);
+    card.classList.toggle('filtered',!visible);
+    card.dataset.outside = String(!!t && !t.inside_room);
+    const detail=slotView(t,view.absent,visible);
+    values.forEach((v,i)=>setText(v,detail.values[i]));
+    setText(note,detail.note); setText(detection,detail.status);
     const isVisible =
     t?.inside_room && visibleTargets.has(index + 1);
 
@@ -176,9 +185,7 @@ function render(frame) {
     if (t) {
       const [x,y] = project(t.x_m,t.y_m,config.room);
       marker.setAttribute('transform', `translate(${x} ${y})`);
-      values[0].textContent = `${t.x_m.toFixed(2)} m`; values[1].textContent = `${t.y_m.toFixed(2)} m`; values[2].textContent = signedSpeed(t.speed_m_s);
-      note.textContent = t.inside_room ? 'Dentro de la habitación' : 'Fuera de la habitación · no representado';
-    } else { values.forEach(v => v.textContent = '—'); note.textContent = view.absent; }
+    }
   });
   $('count').textContent = `${view.count ?? '—'} / 3`;
   if (frame) {
@@ -374,7 +381,9 @@ speedSlider.addEventListener("change", setSimulationSpeed);
 function showRuntime(runtime) {
   const view = runtimeView(runtime), previousMode = runtimeMode;
   runtimeMode = view.mode;
-  $('source').textContent = `FUENTE / ${view.label}`;
+  setText($('source'),view.label);
+  setText($('acquisition-mode'),`Adquisición · ${view.mode==='simulator'?'generación sintética':['frames','legacy'].includes(runtime?.acquisition_mode)?runtime.acquisition_mode:'desconocida'}`);
+  setText($('source-context'),view.mode==='simulator'?'DATOS SINTÉTICOS · SIN RADAR FÍSICO':view.mode==='replay'?'REPRODUCCIÓN · NO ES DIRECTO':view.mode==='ld2450'?'Adquisición actual · conectividad física no inferida':'Procedencia pendiente de confirmar');
   $('simulation-controls').hidden = !view.simulation;
   $('replay-banner').hidden = !view.replay;
   if (view.replay) {
