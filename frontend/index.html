@@ -95,7 +95,35 @@
   </label>
 </div>
 
-</section></aside>
+</section>
+    <section class="panel spatial-panel" aria-labelledby="spatial-title">
+      <div class="panel-heading"><h2 id="spatial-title">Inspección espacial</h2><span class="muted">Sin calibración</span></div>
+      <div class="spatial-options">
+        <label><input id="trail-enabled" type="checkbox" checked> Mostrar trayectorias recientes</label>
+        <label><input id="trail-points" type="checkbox"> Solo puntos observados</label>
+      </div>
+      <div class="spatial-toolbar"><label for="trail-window">Ventana</label><select id="trail-window"><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option><option value="30">30 s</option></select><button id="trail-clear" type="button">Limpiar histórico</button></div>
+      <p class="trail-age-key"><span>● Reciente</span><span>● Antiguo</span></p>
+      <p id="trail-summary" class="muted">Sin muestras observadas</p>
+      <p id="trail-clock" class="muted"></p>
+      <p id="trail-event" class="muted" role="status">Esperando muestras observadas</p>
+      <p class="muted">Histórico del navegador, no todos los informes del radar. Un slot puede reasignarse; los trazos no identifican personas ni prueban continuidad física.</p>
+      <details class="spatial-details"><summary>Referencias y medidas derivadas</summary>
+        <div class="spatial-options">
+          <label><input id="show-front-axis" type="checkbox"> Eje frontal configurado (+Y local)</label>
+          <label><input id="show-local-origin" type="checkbox"> Origen local del radar</label>
+          <label><input id="show-global" type="checkbox" checked> Cuadrícula y coordenadas globales</label>
+          <label><input id="show-local" type="checkbox" checked> Coordenadas locales originales</label>
+          <label><input id="show-derived" type="checkbox" checked> Distancia, lateral y ángulo estimados</label>
+        </div>
+        <label for="inspect-slot">Inspeccionar slot</label><select id="inspect-slot"><option value="1">Slot 1</option><option value="2">Slot 2</option><option value="3">Slot 3</option></select>
+        <p id="inspection-state" class="muted">Sin posición vigente</p>
+        <dl id="inspection-global" class="spatial-metrics"><div><dt>X global</dt><dd id="inspect-global-x">—</dd></div><div><dt>Y global</dt><dd id="inspect-global-y">—</dd></div></dl>
+        <dl id="inspection-local" class="spatial-metrics"><div><dt>X local original</dt><dd id="inspect-local-x">No disponible</dd></div><div><dt>Y local original</dt><dd id="inspect-local-y">No disponible</dd></div></dl>
+        <dl id="inspection-derived" class="spatial-metrics"><div><dt>Distancia planar estimada</dt><dd id="inspect-distance">—</dd></div><div><dt>Lateral respecto al eje (+X local)</dt><dd id="inspect-lateral">—</dd></div><div><dt>Ángulo respecto a +Y (positivo hacia +X)</dt><dd id="inspect-angle">—</dd></div></dl>
+        <p class="muted">Referencias geométricas, no cobertura. Distancia, lateral y ángulo se derivan de la posición recibida y la instalación configurada. El lateral no es un error de medición. Sin referencia física sincronizada.</p>
+      </details>
+    </section></aside>
   </main>
   <section id="communications" class="panel communications" aria-labelledby="communications-title">
     <div class="panel-heading"><h2 id="communications-title">Comunicaciones</h2><span class="muted">Estados independientes</span></div>

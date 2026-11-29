@@ -1,7 +1,7 @@
 # Smart Space Digital Twin
 
 Gemelo digital 2D: LD2450 → ESP32/ESPHome → MQTT → FastAPI → WebSocket → SVG.
-Implementado hasta **P1.3b** (rediseño visual del frontend; validación manual pendiente antes de publicar estos cambios). Funciona también con simulación y replay aislado,
+Implementado hasta **P1.3c** (trayectorias recientes e inspección espacial; validación manual pendiente antes de publicar estos cambios). Funciona también con simulación y replay aislado,
 sin radar, ESP32 ni Raspberry Pi. Un productor y un worker por instancia.
 
 ## Qué está implementado
@@ -17,7 +17,10 @@ pendientes. El panel P1.2b y la fuente/controles por modo de P1.3a están implem
 Procedimiento aislado y límites: [Frontend P1.3a](docs/frontend-functional-p13a.md).
 P1.3b añade resumen operativo, tarjetas compactas, estados independientes y diagnóstico responsive.
 Decisiones y validación: [Diseño P1.3b](docs/frontend-design-p13b.md).
-No se incluyen P1.3c ni P2.
+P1.3c incorpora histórico acotado por slot, puntos observados y referencias espaciales opcionales.
+Decisiones, pruebas y comandos: [Inspección espacial P1.3c](docs/spatial-inspection-p13c.md).
+Los slots no son identidades persistentes; las referencias no calibran ni corrigen mediciones.
+No se incluye P2.
 
 ## Instalación reproducible en Windows
 
@@ -92,7 +95,7 @@ las capturas físicas y los resultados locales se excluyen deliberadamente.
 
 ```powershell
 & $python -m pytest -q
-node --test tests/frontend.test.mjs tests/diagnostics.test.mjs tests/runtime.test.mjs tests/design.test.mjs
+node --test tests/frontend.test.mjs tests/diagnostics.test.mjs tests/runtime.test.mjs tests/design.test.mjs tests/spatial.test.mjs
 $env:SMARTSPACE_TEST_MOSQUITTO = $mosquitto
 & $python -m pytest -m mqtt -q
 git diff --check

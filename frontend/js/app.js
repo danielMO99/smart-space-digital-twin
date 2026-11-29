@@ -7,6 +7,7 @@ const resumeBtn = document.getElementById("resume-btn");
 const simulationStatus = document.getElementById("simulation-status");
 
 function updateSimulationControls(paused) {
+  spatial?.setPaused(paused);
   simulationStatus.textContent = paused
     ? "Simulación pausada"
     : "Simulación en ejecución";
@@ -93,13 +94,14 @@ import {runtimeView, presentation} from './runtime.mjs';
 import {poll} from './diagnostics.mjs';
 import { project, socketUrl, validFrame } from './geometry.mjs';
 const $ = id => document.getElementById(id);
+import {mountSpatial} from './spatial-ui.mjs';
 import {slotView, setText} from './design.mjs';
 const colors = [1,2,3].map(i=>getComputedStyle(document.documentElement).getPropertyValue(`--slot${i}`).trim());
 const svg = $('floor');
 const slots = [];
 let config, socket, retry, stopped = false, delay = 1000, lastArrival = 0;
 let runtimeMode = 'unknown', currentFrame = null, roomRetry;
-let streamCurrent = false;
+let streamCurrent = false, spatial = null, currentRuntime = null;
 function status(text, state) { const label=`${state==='live'?'●':state==='error'?'×':'◇'} ${text}`; setText($('connection'),label); setText($('header-connection'),label); $('connection').dataset.state = $('header-connection').dataset.state = state; }
 function node(tag, attrs, parent = svg, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -115,19 +117,20 @@ function setup() {
   $('dimensions').textContent = `${room.width_m} × ${room.length_m} m`;
   $('radar-info').textContent = `Radar ${radar.model} · (${radar.position.x_m}, ${radar.position.y_m}) m`;
   node('rect', {width:w, height:h, fill:'#0b1625', stroke:'#68819a', 'stroke-width':2});
+  const grid = node('g', {id:'global-grid'});
   for (let x = 0; x <= room.width_m; x++) {
-    node('line', {x1:x*100, x2:x*100, y1:0, y2:h, stroke:'#263b51'});
-    node('text', {x:x*100, y:h+25, 'text-anchor':'middle', 'font-size':18}, svg, x);
+    node('line', {x1:x*100, x2:x*100, y1:0, y2:h, stroke:'#263b51'}, grid);
+    node('text', {x:x*100, y:h+25, 'text-anchor':'middle', 'font-size':18}, grid, x);
   }
   for (let y = 0; y <= room.length_m; y++) {
     const sy = project(0,y,room)[1];
-    node('line', {x1:0, x2:w, y1:sy, y2:sy, stroke:'#263b51'});
-    node('text', {x:-14, y:sy+4, 'text-anchor':'end', 'font-size':18}, svg, y);
+    node('line', {x1:0, x2:w, y1:sy, y2:sy, stroke:'#263b51'}, grid);
+    node('text', {x:-14, y:sy+4, 'text-anchor':'end', 'font-size':18}, grid, y);
   }
-  node('text', {x:w/2,y:h+48,'text-anchor':'middle','font-size':18}, svg, 'X (m) →');
-  node('text', {x:-35,y:-15,'font-size':18}, svg, 'Y (m) ↑');
+  node('text', {x:w/2,y:h+48,'text-anchor':'middle','font-size':18}, grid, 'X (m) →');
+  node('text', {x:-35,y:-15,'font-size':18}, grid, 'Y (m) ↑');
   const [rx, ry] = project(radar.position.x_m, radar.position.y_m, room);
-  node('path', {d:`M ${rx} ${ry-9} l 9 9 -9 9 -9 -9 Z`, fill:'#d4e3f4'});
+  node('path', {'data-radar':'true',d:`M ${rx} ${ry-9} l 9 9 -9 9 -9 -9 Z`, fill:'#d4e3f4'});
   node('text', {x:rx+15,y:ry+4,'font-size':18},svg,'Radar');
   const markers = node('g', {id:'markers'});
   for (let i = 1; i <= 3; i++) {
@@ -140,6 +143,7 @@ function setup() {
     $('targets').append(card);
     slots.push({marker, card, values:card.querySelectorAll('b'), note:card.querySelector('p'), detection:card.querySelector('.slot-status')});
   }
+  spatial = mountSpatial({svg,config,colors,runtime:currentRuntime});
 }
 
 // Slots que queremos visualizar
@@ -160,6 +164,7 @@ document.querySelectorAll(".target-visibility")
   });
   
 function render(frame) {
+  spatial?.present(frame,visibleTargets);
   const view = presentation(frame, visibleTargets);
   const targets = new Map(view.targets.map(target => [target.slot, target]));
   setText($('telemetry'),view.telemetry);
@@ -194,6 +199,7 @@ function render(frame) {
   }
 }
 function clearPositions(message) {
+  spatial?.interrupt(message);
   currentFrame = null; streamCurrent = false; render(null);
   $('notice').textContent = message;
 
@@ -207,11 +213,12 @@ function connect() {
     try {
       const frame = JSON.parse(event.data);
       if (!validFrame(frame) || frame.radar_id !== config.radar.id) throw new Error('Trama inválida');
+      spatial?.receive(frame);
       currentFrame = frame; streamCurrent = true;
       render(frame); lastArrival = performance.now(); delay = 1000;
       $('notice').textContent = 'Los números son slots del radar, no identidades persistentes.';
       status('WebSocket conectado · recibiendo estados', 'live');
-    } catch { $('notice').textContent = 'Mensaje inválido descartado.'; }
+    } catch { spatial?.interrupt('Mensaje inválido: discontinuidad'); $('notice').textContent = 'Mensaje inválido descartado.'; }
   };
   socket.onerror = () => socket.close();
   socket.onclose = () => {
@@ -221,13 +228,14 @@ function connect() {
   };
 }
 const watchdog = setInterval(() => {
+  spatial?.tick(performance.now());
   // Browser transport timeout only; backend owns sensor freshness/health.
   if (streamCurrent && performance.now()-lastArrival > 2000) {
     clearPositions('Sin estados WebSocket recientes; no confirma ausencia de objetivos.');
     status('WebSocket · sin estados recientes', 'stale');
   }
 }, 500);
-window.addEventListener('pagehide', () => { stopped=true; clearTimeout(retry); clearTimeout(roomRetry); clearInterval(watchdog); socket?.close(); });
+window.addEventListener('pagehide', () => { stopped=true; clearTimeout(retry); clearTimeout(roomRetry); clearInterval(watchdog); spatial?.destroy(); socket?.close(); });
 window.addEventListener('pageshow', event => { if (event.persisted) window.location.reload(); });
 async function start() {
   try {
@@ -379,6 +387,8 @@ speedSlider.addEventListener("change", setSimulationSpeed);
 
 // Independent serial polling: unavailable runtime never implies simulation.
 function showRuntime(runtime) {
+  currentRuntime = runtime;
+  if (spatial?.setRuntime(runtime)) clearPositions('Cambio de fuente/sesión: esperando un estado nuevo.');
   const view = runtimeView(runtime), previousMode = runtimeMode;
   runtimeMode = view.mode;
   setText($('source'),view.label);
