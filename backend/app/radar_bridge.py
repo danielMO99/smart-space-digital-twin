@@ -4,6 +4,7 @@
 import asyncio
 import math
 import os
+from dataclasses import replace
 
 import paho.mqtt.client as mqtt
 
@@ -62,6 +63,14 @@ async def run_radar(hub, *, replay_session=None):
     if not math.isfinite(ws_hz) or not 0 < ws_hz <= 100:
         raise ValueError("WebSocket frequency must be in (0, 100] Hz")
     if consumer.mode == "frames":
+        if replay_session is None:
+            from backend.app.occupancy import OccupancyEngine
+            from backend.app.occupancy.adapter import OccupancyAdapter
+            # Acquisition owns TTL; there is no second independent expiry setting.
+            hub.occupancy = OccupancyEngine(replace(hub.occupancy.config,
+                telemetry_ttl_s=consumer.normalizer.ttl), source='ld2450')
+            hub.occupancy_adapter = OccupancyAdapter(hub.occupancy)
+            consumer.on_occupancy_status = hub.occupancy.invalidate
         def accept(raw):
             hub.publish(prepare_frame(raw, hub.config["radar"]["id"]), notify=False)
         consumer.on_frame = accept
@@ -117,5 +126,6 @@ async def run_radar(hub, *, replay_session=None):
     finally:
         with consumer.normalizer.lock:
             consumer.on_frame = None
+            consumer.on_occupancy_status = None
         client.disconnect()
         client.loop_stop()

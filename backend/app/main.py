@@ -9,6 +9,7 @@ import json
 import threading
 from pathlib import Path
 import os
+import uuid
 from backend.app.radar_bridge import run_radar
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -19,6 +20,10 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictInt, fie
 from typing import Literal
 
 from simulator.simulate_radar import load_config, make_frame
+from backend.app.occupancy import OccupancyConfig, OccupancyEngine
+from backend.app.occupancy.adapter import OccupancyAdapter
+
+OCCUPANCY_WATCH_INTERVAL_S = 0.1
 
 
 class Target(BaseModel):
@@ -136,7 +141,7 @@ def process_frame(raw, config):
 
 
 class StateHub:
-    def __init__(self, config):
+    def __init__(self, config, *, occupancy_config=None, clock_ns=None):
         self.config = config
         self.latest = None
         self.lock = threading.RLock()
@@ -148,11 +153,16 @@ class StateHub:
         self.target_count = config["simulation"]["max_targets"]
         # Factor de velocidad
         self.speed_factor = 1.0
+        self.occupancy_external = False
+        self.occupancy = OccupancyEngine(occupancy_config, **({} if clock_ns is None else {'clock_ns': clock_ns}))
+        self.occupancy_adapter = OccupancyAdapter(self.occupancy)
 
     def publish(self, raw, *, notify=True):
         # Frames callbacks use notify=False; asyncio queues are touched only by the event loop.
         state = process_frame(raw, self.config)
         with self.lock:
+            if not self.occupancy_external:
+                self.occupancy_adapter.accept(state)
             self.latest = state
             self.publications += 1
         if notify:
@@ -169,6 +179,13 @@ class StateHub:
             if queue.full():
                 queue.get_nowait()
             queue.put_nowait(state)
+
+
+async def watch_occupancy(hub):
+    # Independent of HTTP clients and WebSocket cadence; never confirms a decision.
+    while True:
+        hub.occupancy.tick()
+        await asyncio.sleep(min(OCCUPANCY_WATCH_INTERVAL_S, hub.occupancy.config.telemetry_ttl_s / 2))
 
 
 async def simulate(hub):
@@ -212,12 +229,16 @@ def create_app(config_path=None, *, replay_session=None):
     @asynccontextmanager
     async def lifespan(app):
         config = load_config() if config_path is None else load_config(config_path)
-        hub = StateHub(config)
+        occupancy_config = OccupancyConfig(**json.loads(os.getenv('SMARTSPACE_OCCUPANCY_CONFIG', '{}')))
+        hub = StateHub(config, occupancy_config=occupancy_config)
         app.state.hub = hub
+        app.state.occupancy_engine_ref = None
+        app.state.occupancy_evaluation_id = None
         task = None
 
         mode = "replay" if replay_session is not None else os.getenv("SMARTSPACE_SOURCE", "simulator").lower()
         app.state.source_mode = mode
+        hub.occupancy.source = mode
 
         if mode == "simulator":
             if config["simulation"]["enabled"]:
@@ -238,9 +259,13 @@ def create_app(config_path=None, *, replay_session=None):
                 "Usa 'simulator' o 'ld2450'."
             )
         app.state.producer = task
+        occupancy_task = asyncio.create_task(watch_occupancy(hub))
         try:
             yield
         finally:
+            occupancy_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await occupancy_task
             if task is not None:
                 task.cancel()
                 with suppress(asyncio.CancelledError):
@@ -288,6 +313,19 @@ def create_app(config_path=None, *, replay_session=None):
         else:
             acquisition = hub.diagnostics.snapshot()
         return dict(schema_version=1, service=service, acquisition=acquisition)
+
+    @app.get('/api/occupancy')
+    async def occupancy():
+        hub = app.state.hub
+        with hub.lock:
+            if app.state.occupancy_engine_ref is not hub.occupancy:
+                app.state.occupancy_engine_ref = hub.occupancy
+                app.state.occupancy_evaluation_id = uuid.uuid4().hex
+            snapshot = hub.occupancy.snapshot()
+            evaluation = app.state.occupancy_evaluation_id
+        # Transport identity only: JSON and deterministic engine semantics are unchanged.
+        return JSONResponse(snapshot, headers={'X-Occupancy-Evaluation': evaluation,
+                                               'Cache-Control': 'no-store'})
 
     @app.get("/api/room")
     async def room():

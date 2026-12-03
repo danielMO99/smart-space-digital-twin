@@ -1,7 +1,7 @@
 # Smart Space Digital Twin
 
 Gemelo digital 2D: LD2450 → ESP32/ESPHome → MQTT → FastAPI → WebSocket → SVG.
-Implementado hasta **P1.3c** (trayectorias recientes e inspección espacial; validación manual pendiente antes de publicar estos cambios). Funciona también con simulación y replay aislado,
+Implementado hasta **P3.2** (dashboard de ocupación e inspección temporal; validación manual conjunta P3.1/P3.2 pendiente antes de publicar estos cambios). Funciona también con simulación y replay aislado,
 sin radar, ESP32 ni Raspberry Pi. Un productor y un worker por instancia.
 
 ## Qué está implementado
@@ -11,6 +11,10 @@ sin radar, ESP32 ni Raspberry Pi. Un productor y un worker por instancia.
 - Validación, normalización, transformación de coordenadas únicamente en backend.
 - Diagnóstico independiente de conexión, frescura, integridad y frecuencia en `/api/diagnostics`.
 - Frontend SVG y contexto de reproducción; `/health` conserva su contrato anterior.
+- Motor de ocupación con cinco estados internos, salida ternaria y `/api/occupancy` separado
+  de la observación física desconocida. Confirmaciones iniciales 0,5/30 s; sin actuaciones.
+- Panel de ocupación, temporizadores del backend, transiciones y línea temporal de muestras
+  HTTP/eventos. Distingue UNKNOWN de error de API; no deduce presencia del plano.
 
 La precisión física multiobjetivo, comparación UART independiente y calibración siguen
 pendientes. El panel P1.2b y la fuente/controles por modo de P1.3a están implementados.
@@ -20,7 +24,27 @@ Decisiones y validación: [Diseño P1.3b](docs/frontend-design-p13b.md).
 P1.3c incorpora histórico acotado por slot, puntos observados y referencias espaciales opcionales.
 Decisiones, pruebas y comandos: [Inspección espacial P1.3c](docs/spatial-inspection-p13c.md).
 Los slots no son identidades persistentes; las referencias no calibran ni corrigen mediciones.
-No se incluye P2.
+P2 mantiene aplazadas, no completadas, la validación UART independiente, geometría y
+pruebas multiobjetivo. P3.1 prioriza ocupación interior operativa, sin afirmar presencia física.
+Arquitectura, contrato, resultados y comandos: [Motor P3.1](docs/occupancy-engine-p31.md).
+Registro de trabajo: [Progreso P3.1](docs/progress-p31.md).
+Dashboard, capturas, límites de muestreo y protocolo de una persona:
+[Ocupación P3.2](docs/occupancy-dashboard-p32.md). [Progreso P3.2](docs/progress-p32.md).
+
+### Hoja de ruta energética
+
+- **P3.1/P3.2:** estimación de ocupación y supervisión implementadas técnicamente;
+  validación manual conjunta y fiabilidad física pendientes. No se declaran completadas las tareas P2.
+- **P3.3, próximo incremento:** sensores ambientales reales, empezando por iluminancia en lux,
+  con unidades, disponibilidad, validez, antigüedad y errores explícitos; después temperatura,
+  humedad, calidad del aire y consumo energético. Paneles independientes y extensibles.
+- **Posteriormente:** motor de decisión energética que combine ocupación estimada, lux,
+  estado actual de iluminación, sensores disponibles/vigentes, umbrales configurables,
+  histéresis y retardos. Debe considerar la influencia de la luz artificial en el sensor,
+  control manual y políticas de respaldo ante fallos. OCCUPIED no equivale a encender.
+
+P3.2 no incluye sensores ficticios, adquisición de luminosidad, reglas ni automatizaciones.
+No se inicia P3.3, no hay control de iluminación/HVAC ni despliegue en Raspberry Pi.
 
 ## Instalación reproducible en Windows
 
@@ -95,7 +119,7 @@ las capturas físicas y los resultados locales se excluyen deliberadamente.
 
 ```powershell
 & $python -m pytest -q
-node --test tests/frontend.test.mjs tests/diagnostics.test.mjs tests/runtime.test.mjs tests/design.test.mjs tests/spatial.test.mjs
+node --test tests/frontend.test.mjs tests/diagnostics.test.mjs tests/runtime.test.mjs tests/design.test.mjs tests/spatial.test.mjs tests/occupancy.test.mjs
 $env:SMARTSPACE_TEST_MOSQUITTO = $mosquitto
 & $python -m pytest -m mqtt -q
 git diff --check

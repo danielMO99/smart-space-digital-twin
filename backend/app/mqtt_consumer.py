@@ -16,6 +16,7 @@ class MQTTConsumer:
             raise ValueError("Acquisition mode must be legacy or frames")
         self.mode = mode
         self.on_frame = None
+        self.on_occupancy_status = None
         self.normalizer=normalizer or (FrameAcquisition() if mode == "frames" else RadarNormalizer())
         self.callback_errors=0
         self.normalizer.transport(False)
@@ -24,21 +25,29 @@ class MQTTConsumer:
     def on_connect(self, client, userdata, flags, reason_code, properties):
         self.normalizer.transport(reason_code==0)
         self.diagnostics.connection_changed()
+        if self.on_occupancy_status is not None:
+            self.on_occupancy_status('unavailable' if reason_code == 0 else 'disconnected')
         if reason_code==0: client.subscribe(FRAME_TOPIC if self.mode == "frames" else TOPIC)
     def on_disconnect(self, client, userdata, flags, reason_code, properties):
         self.normalizer.transport(False)
         self.diagnostics.connection_changed()
+        if self.on_occupancy_status is not None:
+            self.on_occupancy_status('disconnected')
     def on_message(self, client, userdata, msg):
         try:
             with self.normalizer.lock:
                 outcome = self.normalizer.ingest(msg.topic,msg.payload,msg.retain)
                 self.diagnostics.observe(outcome)
+                if outcome == 'invalid' and self.on_occupancy_status is not None:
+                    self.on_occupancy_status('invalid')
                 if self.mode == "frames" and outcome == "accepted" and self.on_frame is not None:
                     self.on_frame(self.normalizer.snapshot())
                 return outcome
         except Exception:
             self.callback_errors+=1
             self.normalizer.transport(False)
+            if self.on_occupancy_status is not None:
+                self.on_occupancy_status('disconnected')
             return 'callback_error'
     def build_frame(self): return self.normalizer.snapshot()
 def main():

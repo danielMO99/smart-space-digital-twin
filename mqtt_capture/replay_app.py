@@ -93,6 +93,7 @@ class ReplaySession:
         self.consumer = MQTTConsumer(RadarNormalizer(policy) if acquisition == "legacy" else FrameAcquisition(ttl=policy.ttl if policy else 2.0), mode=acquisition)
         self.client = None
         self.summary = None
+        self.occupancy_replay = None
         self.state = dict(mode="replay", capture_name=Path(capture_name).name,
                           source_sha256=capture.sha256, speed=self.speed,
                           evidence_kind=provenance(capture.records[0]["metadata"]),
@@ -170,14 +171,29 @@ class ReplaySession:
                                 normalization=raw["observation"])
 
     def _publish(self):
+        def emit(event):
+            if self.occupancy_replay is not None:
+                if event['action'] == 'omit_unknown_retain':
+                    self.occupancy_replay.engine.invalidate('unavailable')
+                else:
+                    self.occupancy_replay.advance(self.capture.records[event['sequence']])
+            self.evidence.write('replay', event=event)
         with MqttPublisher(self.broker) as publisher:
             return replay(self.capture, speed=self.speed, stop=self.stop,
                           allow_unknown_retain=self.allow_unknown_retain,
                           publish=publisher.publish, check=publisher.check,
-                          emit=lambda event: self.evidence.write("replay", event=event))
+                          emit=emit, advance_source_time=(None if self.occupancy_replay is None
+                              else self.occupancy_replay.advance_time))
 
     async def run(self, hub):
         from backend.app.radar_bridge import run_radar
+        from dataclasses import replace
+        from .occupancy import OccupancyReplay
+        ttl = self.consumer.normalizer.ttl if self.consumer.mode == 'frames' else self.consumer.normalizer.policy.ttl
+        self.occupancy_replay = OccupancyReplay(self.capture, hub.config,
+            replace(hub.occupancy.config, telemetry_ttl_s=ttl))
+        hub.occupancy_external = True
+        hub.occupancy = self.occupancy_replay.engine
         consumer_task = asyncio.create_task(run_radar(hub, replay_session=self))
         publication = None
         try:

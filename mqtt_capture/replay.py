@@ -20,6 +20,7 @@ from .record import FORMAT, SCHEMA_VERSION, TELEMETRY_TOPICS, TOPIC_MODES
 from .frames import FRAME_TOPIC, Analyzer, validate as validate_frame, FrameError
 
 REPLAY_QOS = 1  # Uniform delivery class; mixed QoS can overtake QoS-2 handshakes.
+SOURCE_TICK_NS = 100_000_000  # Optional derived consumers advance during source silence.
 
 
 class CaptureValidationError(ValueError):
@@ -268,7 +269,8 @@ def normalized_event(record, scheduled_ns, payload=None, *, allow_unknown_retain
 
 
 def replay(capture, *, publish=None, speed=1, clock=None, emit=lambda event: None,
-           check=lambda: None, stop=None, allow_unknown_retain=False, include_invalid_frames=False):
+           check=lambda: None, stop=None, allow_unknown_retain=False, include_invalid_frames=False,
+           advance_source_time=None):
     """Absolute deadlines prevent cumulative drift. Ties follow file sequence.
 
     publish(topic, bytes, qos=..., retain=False) is injectable for offline tests.
@@ -291,14 +293,26 @@ def replay(capture, *, publish=None, speed=1, clock=None, emit=lambda event: Non
                        original_sha256=capture.records[0]["metadata"]["source_sha256"])
     digest = hashlib.sha256()
     start = clock.now_ns()
+    source_position = 0
     try:
         for r in capture.records:
-            deadline = r.get("replay_offset_ns", r["monotonic_ns"]) * ratio.denominator // ratio.numerator
+            source_deadline = r.get("replay_offset_ns", r["monotonic_ns"])
+            deadline = source_deadline * ratio.denominator // ratio.numerator
+            if advance_source_time is not None:
+                while source_position + SOURCE_TICK_NS < source_deadline and not stop.is_set():
+                    source_position += SOURCE_TICK_NS
+                    clock.wait_until(start + source_position * ratio.denominator // ratio.numerator, stop)
+                    if not stop.is_set():
+                        check()
+                        advance_source_time(source_position)
             clock.wait_until(start + deadline, stop)
             if stop.is_set():
                 summary["status"] = "interrupted"
                 break
             check()
+            if advance_source_time is not None:
+                source_position = source_deadline
+                advance_source_time(source_position)
             payload = capture.payloads.get(r["sequence"])
             event = normalized_event(r, deadline, payload, allow_unknown_retain=allow_unknown_retain,
                                      include_invalid_frames=include_invalid_frames)

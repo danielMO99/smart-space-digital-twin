@@ -29,15 +29,15 @@ export function history(a) {
   if(segment.length)segments.push(segment);
   return {segments,points,threshold:threshold===null?null:150-threshold/max*120,max};
 }
-export function poll({fetcher=fetch,onData,onError,onPending=()=>{},schedule=setTimeout,cancel=clearTimeout,timeout=3000,url='/api/diagnostics',parse=validate}) {
+export function poll({fetcher=fetch,onData,onError,onPending=()=>{},schedule=setTimeout,cancel=clearTimeout,timeout=3000,interval=1000,url='/api/diagnostics',parse=validate}) {
   let stopped=false,timer=null,deadline=null,controller=null;
   async function tick(){
     if(stopped)return;
     controller=new AbortController();onPending();
     deadline=schedule(()=>{controller.abort();if(!stopped)onError();},timeout);
-    try {const r=await fetcher(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP');const data=parse(await r.json());if(!stopped&&!controller.signal.aborted)onData(data);}
+    try {const r=await fetcher(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP');const data=parse(await r.json(),r);if(!stopped&&!controller.signal.aborted)onData(data);}
     catch {if(!stopped)onError();}
-    finally {cancel(deadline);deadline=null;if(!stopped)timer=schedule(tick,1000);}
+    finally {cancel(deadline);deadline=null;if(!stopped)timer=schedule(tick,interval);}
   }
   tick();return ()=>{stopped=true;cancel(timer);cancel(deadline);controller?.abort();};
 }

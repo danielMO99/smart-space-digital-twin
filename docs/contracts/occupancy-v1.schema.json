@@ -1,0 +1,333 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "state",
+    "effective_occupancy",
+    "observation_status",
+    "source",
+    "session_id",
+    "time_basis",
+    "snapshot_at_ns",
+    "raw_target_count",
+    "relevant_target_count",
+    "observation_sequence",
+    "last_valid_observation_at",
+    "last_positive_observation_at",
+    "last_valid_observation_timestamp",
+    "time_since_last_positive_s",
+    "state_duration_s",
+    "occupied_duration_s",
+    "pending_confirmation_remaining_s",
+    "pending_confirmation_kind",
+    "last_transition",
+    "transition_reason",
+    "configuration",
+    "transition_count",
+    "history"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "state": {
+      "enum": [
+        "UNKNOWN",
+        "OCCUPANCY_PENDING",
+        "OCCUPIED",
+        "VACANCY_PENDING",
+        "VACANT"
+      ]
+    },
+    "effective_occupancy": {
+      "enum": [
+        "UNKNOWN",
+        "OCCUPIED",
+        "VACANT"
+      ]
+    },
+    "observation_status": {
+      "enum": [
+        "unavailable",
+        "positive",
+        "empty",
+        "outside_only",
+        "below_threshold",
+        "invalid",
+        "stale",
+        "disconnected",
+        "unsupported"
+      ]
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time_basis": {
+      "type": "string"
+    },
+    "snapshot_at_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "raw_target_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 3
+    },
+    "relevant_target_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 3
+    },
+    "observation_sequence": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "last_valid_observation_at": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "last_positive_observation_at": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "last_valid_observation_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time_since_last_positive_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "state_duration_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "occupied_duration_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "pending_confirmation_remaining_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "pending_confirmation_kind": {
+      "enum": [
+        null,
+        "presence",
+        "absence"
+      ]
+    },
+    "last_transition": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/transition"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "transition_reason": {
+      "type": "string"
+    },
+    "configuration": {
+      "$ref": "#/$defs/configuration"
+    },
+    "transition_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "history": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/transition"
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Operational occupancy estimate v1",
+  "description": "Derived estimate, not physical truth. *_at and *_ns are nanoseconds in time_basis; *_s seconds.",
+  "$defs": {
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "presence_confirmation_s",
+        "absence_confirmation_s",
+        "telemetry_ttl_s",
+        "minimum_relevant_targets",
+        "history_capacity"
+      ],
+      "properties": {
+        "presence_confirmation_s": {
+          "type": "number",
+          "minimum": 1e-09,
+          "maximum": 86400
+        },
+        "absence_confirmation_s": {
+          "type": "number",
+          "minimum": 1e-09,
+          "maximum": 86400
+        },
+        "telemetry_ttl_s": {
+          "type": "number",
+          "minimum": 1e-09,
+          "maximum": 86400
+        },
+        "minimum_relevant_targets": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "history_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "previous_state",
+        "state",
+        "previous_effective_occupancy",
+        "effective_occupancy",
+        "at_ns",
+        "timestamp",
+        "source",
+        "session_id",
+        "reason",
+        "relevant_target_count",
+        "previous_state_duration_s",
+        "configuration",
+        "observation_sequence"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "previous_state": {
+          "enum": [
+            "UNKNOWN",
+            "OCCUPANCY_PENDING",
+            "OCCUPIED",
+            "VACANCY_PENDING",
+            "VACANT"
+          ]
+        },
+        "state": {
+          "enum": [
+            "UNKNOWN",
+            "OCCUPANCY_PENDING",
+            "OCCUPIED",
+            "VACANCY_PENDING",
+            "VACANT"
+          ]
+        },
+        "previous_effective_occupancy": {
+          "enum": [
+            "UNKNOWN",
+            "OCCUPIED",
+            "VACANT"
+          ]
+        },
+        "effective_occupancy": {
+          "enum": [
+            "UNKNOWN",
+            "OCCUPIED",
+            "VACANT"
+          ]
+        },
+        "at_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timestamp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "session_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "relevant_target_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 3
+        },
+        "previous_state_duration_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "configuration": {
+          "$ref": "#/$defs/configuration"
+        },
+        "observation_sequence": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

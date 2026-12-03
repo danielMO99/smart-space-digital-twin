@@ -96,6 +96,9 @@ import { project, socketUrl, validFrame } from './geometry.mjs';
 const $ = id => document.getElementById(id);
 import {mountSpatial} from './spatial-ui.mjs';
 import {slotView, setText} from './design.mjs';
+import {mountOccupancy} from './occupancy-ui.mjs';
+const occupancyPanel=mountOccupancy({root:$('occupancy-panel'),temporal:$('occupancy-temporal'),mapIndicator:$('map-occupancy')});
+window.addEventListener('pagehide',()=>occupancyPanel.destroy(),{once:true});
 const colors = [1,2,3].map(i=>getComputedStyle(document.documentElement).getPropertyValue(`--slot${i}`).trim());
 const svg = $('floor');
 const slots = [];
@@ -388,6 +391,7 @@ speedSlider.addEventListener("change", setSimulationSpeed);
 // Independent serial polling: unavailable runtime never implies simulation.
 function showRuntime(runtime) {
   currentRuntime = runtime;
+  occupancyPanel.setRuntime(runtime);
   if (spatial?.setRuntime(runtime)) clearPositions('Cambio de fuente/sesión: esperando un estado nuevo.');
   const view = runtimeView(runtime), previousMode = runtimeMode;
   runtimeMode = view.mode;

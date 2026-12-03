@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "state": "OCCUPIED",
+  "effective_occupancy": "OCCUPIED",
+  "observation_status": "positive",
+  "source": "simulator",
+  "session_id": "simulation",
+  "time_basis": "backend_monotonic",
+  "snapshot_at_ns": 571312546000000,
+  "raw_target_count": 3,
+  "relevant_target_count": 3,
+  "observation_sequence": 58,
+  "last_valid_observation_at": 571312546000000,
+  "last_positive_observation_at": 571312546000000,
+  "last_valid_observation_timestamp": "2026-12-02T21:54:19.210000Z",
+  "time_since_last_positive_s": 0.0,
+  "state_duration_s": 5.187,
+  "occupied_duration_s": 5.187,
+  "pending_confirmation_remaining_s": null,
+  "pending_confirmation_kind": null,
+  "last_transition": {
+    "event_id": 2,
+    "previous_state": "OCCUPANCY_PENDING",
+    "state": "OCCUPIED",
+    "previous_effective_occupancy": "UNKNOWN",
+    "effective_occupancy": "OCCUPIED",
+    "at_ns": 571307359000000,
+    "timestamp": "2026-12-02T21:54:14.025000Z",
+    "source": "simulator",
+    "session_id": "simulation",
+    "reason": "presence_confirmed",
+    "relevant_target_count": 3,
+    "previous_state_duration_s": 0.5,
+    "configuration": {
+      "presence_confirmation_s": 0.5,
+      "absence_confirmation_s": 30.0,
+      "telemetry_ttl_s": 2.0,
+      "minimum_relevant_targets": 1,
+      "history_capacity": 256
+    },
+    "observation_sequence": 6
+  },
+  "transition_reason": "presence_confirmed",
+  "configuration": {
+    "presence_confirmation_s": 0.5,
+    "absence_confirmation_s": 30.0,
+    "telemetry_ttl_s": 2.0,
+    "minimum_relevant_targets": 1,
+    "history_capacity": 256
+  },
+  "transition_count": 2,
+  "history": [
+    {
+      "event_id": 1,
+      "previous_state": "UNKNOWN",
+      "state": "OCCUPANCY_PENDING",
+      "previous_effective_occupancy": "UNKNOWN",
+      "effective_occupancy": "UNKNOWN",
+      "at_ns": 571306859000000,
+      "timestamp": "2026-12-02T21:54:13.526000Z",
+      "source": "simulator",
+      "session_id": "simulation",
+      "reason": "positive_candidate",
+      "relevant_target_count": 3,
+      "previous_state_duration_s": 0.0,
+      "configuration": {
+        "presence_confirmation_s": 0.5,
+        "absence_confirmation_s": 30.0,
+        "telemetry_ttl_s": 2.0,
+        "minimum_relevant_targets": 1,
+        "history_capacity": 256
+      },
+      "observation_sequence": 1
+    },
+    {
+      "event_id": 2,
+      "previous_state": "OCCUPANCY_PENDING",
+      "state": "OCCUPIED",
+      "previous_effective_occupancy": "UNKNOWN",
+      "effective_occupancy": "OCCUPIED",
+      "at_ns": 571307359000000,
+      "timestamp": "2026-12-02T21:54:14.025000Z",
+      "source": "simulator",
+      "session_id": "simulation",
+      "reason": "presence_confirmed",
+      "relevant_target_count": 3,
+      "previous_state_duration_s": 0.5,
+      "configuration": {
+        "presence_confirmation_s": 0.5,
+        "absence_confirmation_s": 30.0,
+        "telemetry_ttl_s": 2.0,
+        "minimum_relevant_targets": 1,
+        "history_capacity": 256
+      },
+      "observation_sequence": 6
+    }
+  ]
+}

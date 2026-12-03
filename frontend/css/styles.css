@@ -29,3 +29,54 @@ main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:v
 .spatial-metrics dd { min-height:1.5em; }
 #trails, #spatial-reference { pointer-events:none; }
 @media(max-width:480px) { .spatial-toolbar button { margin-left:0; }.spatial-metrics { gap:8px; } }
+
+/* P3.2: independent monitoring panels; shared surfaces allow future measured variables. */
+.twin-column{display:grid;gap:var(--space);min-width:0}
+.monitor-panel{--monitor-color:var(--muted)}
+.monitor-panel[data-tone=occupied],.map-occupancy[data-tone=occupied]{--monitor-color:var(--accent)}
+.monitor-panel[data-tone=presence],.map-occupancy[data-tone=presence]{--monitor-color:#8ec5ff}
+.monitor-panel[data-tone=absence],.map-occupancy[data-tone=absence]{--monitor-color:var(--warning)}
+.monitor-panel[data-tone=unknown],.map-occupancy[data-tone=unknown]{--monitor-color:#d6bb84}
+.monitor-panel[data-tone=vacant],.map-occupancy[data-tone=vacant]{--monitor-color:#b1bfcc}
+.monitor-panel[data-tone=api-error],.map-occupancy[data-tone=api-error]{--monitor-color:var(--critical)}
+#occupancy-panel{border-top:2px solid var(--monitor-color)}
+.monitor-api{font-size:.72rem}.monitor-source{font-size:.68rem;letter-spacing:.08em;color:var(--muted);line-height:1.6}
+.occupancy-decision{display:block;color:var(--monitor-color);font-size:clamp(1.45rem,2.1vw,2rem);line-height:1.5;margin:6px 0 2px;font-weight:650}
+.occupancy-internal{font-size:.75rem;color:var(--monitor-color);overflow-wrap:anywhere;line-height:1.5}
+.occupancy-explanation{font-size:.81rem;line-height:1.6;margin:12px 0 16px;color:var(--text);min-height:3em}
+.monitor-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.monitor-metrics>div{min-width:0}.monitor-metrics>div:nth-child(3){grid-column:1/-1}
+.monitor-metrics dd{font-size:.87rem;font-weight:600}.monitor-metrics dt{line-height:1.5}
+.occupancy-progress{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0 18px;font-size:.78rem;color:var(--monitor-color)}
+.occupancy-progress progress{grid-column:1/-1;width:100%;height:8px;accent-color:var(--monitor-color);border:0;border-radius:4px;overflow:hidden}
+.occupancy-progress progress::-webkit-progress-bar{background:var(--bg)}
+.occupancy-progress progress::-webkit-progress-value{background:var(--monitor-color)}
+.monitor-details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:.8rem}
+.monitor-details p{line-height:1.6;margin-top:8px;overflow-wrap:anywhere}
+.monitor-details summary{min-height:28px}.monitor-disclaimer{margin-top:14px;font-size:.72rem;line-height:1.65;color:var(--muted)}
+.map-occupancy{font-size:.76rem;line-height:1.6;padding:8px 10px;background:var(--bg);border-left:2px solid var(--monitor-color,var(--muted));color:var(--monitor-color,var(--muted));margin-bottom:10px}
+.monitor-window{display:flex;align-items:center;gap:8px;font-size:.78rem}
+.monitor-window select{min-height:36px;padding:6px 10px}
+.occupancy-chart{display:grid;grid-template-columns:90px minmax(0,1fr);margin:14px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.occupancy-lanes{display:grid;grid-template-rows:repeat(4,36px);padding-top:4px;color:var(--muted);font-size:.73rem}
+.occupancy-lanes span{display:flex;align-items:center;padding-left:9px}
+#occupancy-timeline{display:block;width:100%;height:152px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(25% - 1px),#29405755 calc(25% - 1px),#29405755 25%)}
+#occupancy-timeline path{fill:none;stroke-width:2px;stroke:var(--muted)}
+#occupancy-timeline [data-series^=state-],#occupancy-timeline [data-series^=effective-]{stroke-width:16px}
+#occupancy-timeline [data-series=sample-positive],#occupancy-timeline [data-series=state-OCCUPIED],#occupancy-timeline [data-series=effective-OCCUPIED],#occupancy-timeline [data-series=telemetry-fresh]{stroke:var(--accent)}
+#occupancy-timeline [data-series=sample-zero],#occupancy-timeline [data-series=state-VACANT],#occupancy-timeline [data-series=effective-VACANT]{stroke:#b1bfcc}
+#occupancy-timeline [data-series=state-OCCUPANCY_PENDING]{stroke:#8ec5ff}
+#occupancy-timeline [data-series=state-VACANCY_PENDING],#occupancy-timeline [data-series=sample-outside],#occupancy-timeline [data-series=telemetry-invalid]{stroke:var(--warning)}
+#occupancy-timeline [data-series=state-UNKNOWN],#occupancy-timeline [data-series=effective-UNKNOWN]{stroke:#d6bb84;stroke-dasharray:3 2}
+#occupancy-timeline [data-series=sample-unknown],#occupancy-timeline [data-series=telemetry-unavailable]{stroke:#d6bb84;stroke-dasharray:2 2}
+.occupancy-axis{display:flex;justify-content:space-between;margin:6px 0 12px 90px;font-size:.7rem;color:var(--muted);gap:8px}
+.occupancy-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.7rem;margin:10px 0 12px;line-height:1.5}
+.occ-positive{color:var(--accent)}.occ-zero{color:#b1bfcc}.occ-presence{color:#8ec5ff}.occ-absence{color:var(--warning)}.occ-unknown{color:#d6bb84}
+#occupancy-sample{display:block;width:100%;margin:12px 0 4px;accent-color:var(--accent);min-height:30px}
+#occupancy-events{padding:0;margin:10px 0 0;list-style:none;max-height:270px;overflow:auto;scrollbar-gutter:stable}
+#occupancy-events li{border-left:2px solid var(--line);padding:10px 10px;margin-bottom:8px;background:var(--bg);border-radius:4px}
+.occupancy-event-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:.78rem}
+.occupancy-event-title span{color:var(--muted);font-size:.7rem}#occupancy-events p{font-size:.74rem;margin-top:5px;color:var(--muted)}
+#occupancy-events small{display:block;font-size:.64rem;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;margin-top:4px}
+@media(max-width:800px){main{display:flex;flex-direction:column;align-items:stretch}.twin-column,.side-panel{display:contents}.map-panel{order:0}#occupancy-panel{order:1}#occupancy-temporal{order:2}.targets-panel{order:3}.controls-panel{order:4}.spatial-panel{order:5}.monitor-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.monitor-metrics>div:nth-child(3){grid-column:auto}}
+@media(max-width:480px){.monitor-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.monitor-metrics>div:nth-child(3){grid-column:1/-1}.occupancy-chart{grid-template-columns:74px minmax(0,1fr)}.occupancy-lanes{font-size:.66rem}.occupancy-lanes span{padding-left:6px}.occupancy-axis{margin-left:74px}.occupancy-progress{grid-template-columns:1fr}.occupancy-progress span{text-align:right}.occupancy-decision{font-size:1.6rem}}

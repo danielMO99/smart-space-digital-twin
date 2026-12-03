@@ -21,13 +21,17 @@
     <article class="kpi"><h2>WebSocket · observada / config.</h2><strong id="kpi-ws">— / —</strong><p id="ws-context">Distribuciones del backend · Hz</p></article>
   </section>
   <main id="workspace" tabindex="-1">
+    <div class="twin-column">
     <section class="panel map-panel" aria-labelledby="room-name">
       <div class="panel-heading"><h2 id="room-name">Plano de habitación</h2><span id="dimensions"></span></div>
+      <p id="map-occupancy" class="map-occupancy" data-tone="unavailable">◇ Ocupación estimada · consultando…</p>
       <svg id="floor" role="img" aria-labelledby="map-title map-description" preserveAspectRatio="xMidYMid meet"><title id="map-title">Plano a escala</title><desc id="map-description">Origen abajo a la izquierda. X aumenta a la derecha e Y hacia arriba. Cuadrícula de un metro.</desc></svg>
       <p class="map-caption">Cuadrícula de 1 m · coordenadas globales · escala métrica</p><p id="telemetry" class="telemetry-note" role="status">Sin datos válidos actuales</p><p id="visibility-summary" class="muted"></p>
       <div class="legend"><span class="radar-key">◆ Radar</span><span class="t1">● Slot 1</span><span class="t2">● Slot 2</span><span class="t3">● Slot 3</span></div>
     </section>
-    <aside class="side-panel" aria-label="Objetivos y controles"><section class="panel targets-panel"><div class="panel-heading"><h2>Objetivos</h2><span class="muted">3 slots disponibles</span></div><div id="targets"></div><p class="muted target-help">Velocidad radial: + se aleja; − se acerca. Los slots no son identidades persistentes.</p><details class="field-help"><summary>Cómo leer la resolución</summary><p>Campo comunicado por el radar en mm, cuando está disponible. No es una medida de precisión ni una incertidumbre de la posición.</p></details></section>
+    <section id="occupancy-temporal" class="panel monitor-panel" data-panel="occupancy-timeline" aria-label="Inspección temporal de ocupación"><h2>Inspección temporal</h2><p class="muted">Esperando datos del motor de ocupación…</p></section>
+    </div>
+    <aside class="side-panel" aria-label="Ocupación, objetivos y controles"><section id="occupancy-panel" class="panel monitor-panel" data-panel="occupancy" aria-label="Gestión de ocupación"><h2>Gestión de ocupación</h2><p class="muted">Consultando estimación operativa…</p></section><section class="panel targets-panel"><div class="panel-heading"><h2>Objetivos</h2><span class="muted">3 slots disponibles</span></div><div id="targets"></div><p class="muted target-help">Velocidad radial: + se aleja; − se acerca. Los slots no son identidades persistentes.</p><details class="field-help"><summary>Cómo leer la resolución</summary><p>Campo comunicado por el radar en mm, cuando está disponible. No es una medida de precisión ni una incertidumbre de la posición.</p></details></section>
     <section class="panel controls-panel" aria-label="Controles y filtros">  <section id="replay-banner" class="panel" hidden aria-label="Reproducción aislada">
     <strong>REPRODUCCIÓN AISLADA · SIN RADAR FÍSICO</strong>
     <p id="replay-description" role="status"></p>
