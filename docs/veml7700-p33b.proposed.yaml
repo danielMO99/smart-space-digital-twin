@@ -1,0 +1,51 @@
+# PROPUESTA DOCUMENTAL P3.3b. No es un firmware completo ni un include activo.
+# Fusionar las listas solo despues de validar placa y cableado.
+# La lambda usa las cabeceras esp_random.h y JSON ya incluidas por ld2450_report.h.
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  frequency: 100kHz
+sensor:
+  - platform: veml7700
+    address: 0x10
+    update_interval: 2s
+    auto_mode: true
+    ambient_light:
+      id: room_illuminance
+      internal: true
+      on_raw_value:
+        then:
+          - lambda: |-
+              if (!std::isfinite(x) || x < 0) return;
+              static uint64_t seq = 0;
+              static char boot[37] = {};
+              if (boot[0] == 0) {
+                uint8_t bytes[16];
+                esp_fill_random(bytes, sizeof(bytes));
+                bytes[6] = (bytes[6] & 0x0f) | 0x40;
+                bytes[8] = (bytes[8] & 0x3f) | 0x80;
+                char *p = boot;
+                for (unsigned i = 0; i < 16; ++i) {
+                  if (i == 4 || i == 6 || i == 8 || i == 10) *p++ = '-';
+                  std::snprintf(p, 3, "%02x", bytes[i]); p += 2;
+                }
+              }
+              ++seq;
+              if (!id(smartspace_mqtt).is_connected()) return;
+              const auto payload = esphome::json::build_json([&](JsonObject root) {
+                root["schema"] = "smartspace.environment.measurement";
+                root["version"] = 1;
+                root["device"] = "smartspace-esp32";
+                root["sensor_id"] = "room_illuminance";
+                root["quantity"] = "illuminance";
+                root["value"] = x;
+                root["unit"] = "lx";
+                root["boot_id"] = boot;
+                root["seq"] = seq;
+                // No se inventa el instante fisico de exposicion.
+                // measured_monotonic_us se omite; no lo proporciona el callback.
+              });
+              id(smartspace_mqtt).publish(
+                "smartspace/esp32/environment/room_illuminance/illuminance/v1",
+                payload.c_str(), payload.size(), 1, false);

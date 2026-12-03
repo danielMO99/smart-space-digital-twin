@@ -1,5 +1,8 @@
 """Deterministic P0.3 replay. No backend, hardware or production broker access."""
 
+from .environment_topics import valid_topics
+from .record import ALL_TELEMETRY_TOPICS
+
 import argparse
 import base64
 import binascii
@@ -125,7 +128,7 @@ def load_capture(path, *, allow_incomplete=False):
                 topics = meta.get("topics")
                 require(isinstance(topics, list) and all(isinstance(t, str) for t in topics)
                         and len(topics) == len(set(topics))
-                        and any(set(topics) == set(mode) for mode in TOPIC_MODES.values()), "Topics de cabecera no permitidos")
+                        and valid_topics(topics, ALL_TELEMETRY_TOPICS), "Topics de cabecera no permitidos")
                 declared_topics = tuple(topics)
                 require(meta.get("payload_encoding") == "base64"
                         and meta.get("time_origin") == "session_start", "Codificación/reloj desconocidos")
@@ -384,7 +387,9 @@ def main(argv=None):
             check = lambda: None
             if not args.dry_run:
                 from .isolated_broker import IsolatedBroker, MqttPublisher
-                broker = stack.enter_context(IsolatedBroker(args.mosquitto))
+                env_topics = [t for t in capture.records[0]['metadata']['topics'] if '/environment/' in t]
+                broker = stack.enter_context(IsolatedBroker(args.mosquitto,
+                    **({'environment_topics': env_topics} if env_topics else {})))
                 publisher = stack.enter_context(MqttPublisher(broker))
                 publish = publisher.publish
                 check = publisher.check

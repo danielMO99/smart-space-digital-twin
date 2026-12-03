@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:smartspace:environment:measurement:v1",
+  "title": "Smart Space environmental measurement v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "device",
+    "sensor_id",
+    "quantity",
+    "value",
+    "unit"
+  ],
+  "properties": {
+    "schema": {
+      "const": "smartspace.environment.measurement"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "device": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "sensor_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "quantity": {
+      "const": "illuminance"
+    },
+    "value": {
+      "type": "number",
+      "minimum": 0
+    },
+    "unit": {
+      "const": "lx"
+    },
+    "boot_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "measured_monotonic_us": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    }
+  },
+  "$comment": "Wire contract uses radar schema/version/device conventions. JSON does not contain NaN/Infinity. Runtime also rejects duplicate keys, booleans as numbers and nonfinite/oversize input. Backend receive/source metadata are not wire fields."
+}

@@ -18,6 +18,7 @@ import uuid
 
 import paho.mqtt.client as mqtt
 from .frames import FRAME_TOPIC, Analyzer
+from .environment_topics import ENVIRONMENT_TOPIC, valid_topics
 
 
 # Names already consumed by backend/app/mqtt_consumer.py; ESPHome adds /state.
@@ -29,6 +30,7 @@ TELEMETRY_TOPICS = (
 )
 ALL_TELEMETRY_TOPICS = (*TELEMETRY_TOPICS, FRAME_TOPIC)
 TOPIC_MODES = {"legacy": TELEMETRY_TOPICS, "frames": (FRAME_TOPIC,), "both": ALL_TELEMETRY_TOPICS}
+TOPIC_MODES.update(environment=(ENVIRONMENT_TOPIC,), combined=(FRAME_TOPIC, ENVIRONMENT_TOPIC))
 FORMAT = "smartspace.mqtt.capture"
 SCHEMA_VERSION = 1
 SUBSCRIPTION_QOS = 2
@@ -89,7 +91,7 @@ class Recorder:
 
     def __init__(self, writer, client, topics=TELEMETRY_TOPICS):
         self.topics = tuple(topics)
-        if self.topics not in TOPIC_MODES.values():
+        if not valid_topics(self.topics, ALL_TELEMETRY_TOPICS):
             raise ValueError("Topics no permitidos")
         self.frames = Analyzer()
         self.writer = writer
@@ -270,12 +272,19 @@ def validate_options(broker, port, duration):
 def capture(output, *, broker="192.168.1.200", port=1883, duration=60.0,
             client_factory=mqtt.Client, clock_ns=time.monotonic_ns,
             utc_now=lambda: datetime.now(timezone.utc), sleep=time.sleep,
-            stop=None, stderr=None, topics_mode="legacy"):
+            stop=None, stderr=None, topics_mode="legacy", environment_topics=None):
     """Return 0 for an orderly capture with messages and no known gaps, else 1."""
     validate_options(broker, port, duration)
     if topics_mode not in TOPIC_MODES:
         raise ValueError("Modo de topics inválido")
     topics = TOPIC_MODES[topics_mode]
+    if environment_topics is not None:
+        from .environment_topics import is_environment_topic
+        if topics_mode not in ('environment', 'combined') or not all(is_environment_topic(t) for t in environment_topics):
+            raise ValueError('Explicit environmental topics require environment or combined mode')
+        topics = (*( (FRAME_TOPIC,) if topics_mode == 'combined' else ()), *environment_topics)
+        if not valid_topics(topics, ALL_TELEMETRY_TOPICS):
+            raise ValueError('Invalid or duplicate topics')
     stop = stop if stop is not None else threading.Event()
     stderr = stderr if stderr is not None else sys.stderr
     output = Path(output)
@@ -291,7 +300,8 @@ def capture(output, *, broker="192.168.1.200", port=1883, duration=60.0,
                 "paho_mqtt_version": version("paho-mqtt"),
                 "payload_encoding": "base64", "time_origin": "session_start",
                 "lost_messages": None,
-                "loss_detection": "unknown_without_source_sequence" if topics_mode == "legacy" else "frame_sequence_diagnostics",
+                "loss_detection": ("source_sequence_when_available" if topics_mode in ("environment", "combined") else
+                                   "unknown_without_source_sequence" if topics_mode == "legacy" else "frame_sequence_diagnostics"),
                 "timing_basis": "mqtt_receive",
             })
             try:
@@ -346,6 +356,7 @@ def capture(output, *, broker="192.168.1.200", port=1883, duration=60.0,
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--environment-topic", action="append", help="Exact environmental topic; repeat for several configured sensors")
     parser.add_argument("--broker", default="192.168.1.200", help="Host/IP, sin credenciales")
     parser.add_argument("--port", type=int, default=1883)
     parser.add_argument("--duration", type=float, default=60, help="Segundos, incluyendo reconexiones")
@@ -362,7 +373,7 @@ def main(argv=None):
     previous = signal.signal(signal.SIGINT, lambda signum, frame: stop.set())
     try:
         return capture(args.output, broker=args.broker, port=args.port,
-                       duration=args.duration, stop=stop, topics_mode=args.topics)
+                       duration=args.duration, stop=stop, topics_mode=args.topics, environment_topics=args.environment_topic)
     finally:
         signal.signal(signal.SIGINT, previous)
 

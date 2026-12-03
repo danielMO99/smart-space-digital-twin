@@ -94,6 +94,9 @@ class ReplaySession:
         self.client = None
         self.summary = None
         self.occupancy_replay = None
+        self.environment_replay = None
+        self.playback_clock = None
+        self.subscriptions_confirmed = 0
         self.state = dict(mode="replay", capture_name=Path(capture_name).name,
                           source_sha256=capture.sha256, speed=self.speed,
                           evidence_kind=provenance(capture.records[0]["metadata"]),
@@ -114,6 +117,7 @@ class ReplaySession:
         self.client = client
 
         def connected(client, userdata, flags, reason, properties):
+            self.subscriptions_confirmed = 0
             consumer.on_connect(client, userdata, flags, reason, properties)
             with self.evidence.lock:
                 self.state["consumer_connected"] = reason == 0
@@ -123,7 +127,10 @@ class ReplaySession:
             codes = [r.value for r in reasons]
             self.evidence.write("transport", event="backend_subscribed", granted_qos=codes)
             if codes and all(code in (0, 1, 2) for code in codes):
-                self.ready.set()
+                self.subscriptions_confirmed += 1
+                expected = 1 + (0 if consumer.environment is None else len(consumer.environment.topics))
+                if self.subscriptions_confirmed >= expected:
+                    self.ready.set()
 
         def disconnected(client, userdata, flags, reason, properties):
             consumer.on_disconnect(client, userdata, flags, reason, properties)
@@ -172,18 +179,46 @@ class ReplaySession:
 
     def _publish(self):
         def emit(event):
-            if self.occupancy_replay is not None:
+            from .environment_topics import is_environment_topic
+            record = self.capture.records[event['sequence']]
+            if self.environment_replay is not None:
+                self.environment_replay.advance(record)
+            if self.occupancy_replay is not None and not is_environment_topic(record.get('topic')):
                 if event['action'] == 'omit_unknown_retain':
                     self.occupancy_replay.engine.invalidate('unavailable')
                 else:
                     self.occupancy_replay.advance(self.capture.records[event['sequence']])
             self.evidence.write('replay', event=event)
+        from .playback_clock import PlaybackClock
+        self.playback_clock = PlaybackClock(self.speed)
         with MqttPublisher(self.broker) as publisher:
-            return replay(self.capture, speed=self.speed, stop=self.stop,
+            return replay(self.capture, speed=1, clock=self.playback_clock, stop=self.stop,
                           allow_unknown_retain=self.allow_unknown_retain,
                           publish=publisher.publish, check=publisher.check,
-                          emit=emit, advance_source_time=(None if self.occupancy_replay is None
-                              else self.occupancy_replay.advance_time))
+                          emit=emit, advance_source_time=self.advance_source_time)
+
+    def pause(self):
+        if self.playback_clock is None:
+            raise RuntimeError('Replay has not started')
+        self.playback_clock.pause()
+
+    def resume(self):
+        if self.playback_clock is None:
+            raise RuntimeError('Replay has not started')
+        self.playback_clock.resume()
+
+    def set_speed(self, speed):
+        speed_ratio(speed)
+        self.speed = str(speed)
+        self.state['speed'] = self.speed
+        if self.playback_clock is not None:
+            self.playback_clock.set_speed(speed)
+
+    def advance_source_time(self, source_ns):
+        if self.occupancy_replay is not None:
+            self.occupancy_replay.advance_time(source_ns)
+        if self.environment_replay is not None:
+            self.environment_replay.advance_time(source_ns)
 
     async def run(self, hub):
         from backend.app.radar_bridge import run_radar
@@ -192,6 +227,11 @@ class ReplaySession:
         ttl = self.consumer.normalizer.ttl if self.consumer.mode == 'frames' else self.consumer.normalizer.policy.ttl
         self.occupancy_replay = OccupancyReplay(self.capture, hub.config,
             replace(hub.occupancy.config, telemetry_ttl_s=ttl))
+        from .environment import EnvironmentReplay
+        self.environment_replay = EnvironmentReplay(self.capture, hub.environment.configs)
+        hub.environment = self.environment_replay.environment
+        self.consumer.environment = hub.environment
+        self.consumer.environment_live = False
         hub.occupancy_external = True
         hub.occupancy = self.occupancy_replay.engine
         consumer_task = asyncio.create_task(run_radar(hub, replay_session=self))
@@ -265,7 +305,9 @@ def main(argv=None):
         evidence = Evidence(args.evidence_dir)
         session = None
         try:
-            with IsolatedBroker(args.mosquitto) as broker:
+            env_topics = [t for t in capture.records[0]['metadata']['topics'] if '/environment/' in t]
+            with IsolatedBroker(args.mosquitto,
+                    **({'environment_topics': env_topics} if env_topics else {})) as broker:
                 session = ReplaySession(capture, broker, capture_name=args.input.name,
                                         evidence=evidence, speed=args.speed,
                                         start_delay=args.start_delay, manual_start=args.manual_start, policy=policy, acquisition=args.acquisition,

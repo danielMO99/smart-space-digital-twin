@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "evidence_kind": "synthetic",
+  "session_id": "environment-fixture",
+  "time_basis": "fixture_virtual",
+  "evaluated_at_ns": 800000000,
+  "status": "configured",
+  "acquisition_connected": true,
+  "unknown_messages": 0,
+  "sensors": [
+    {
+      "sensor_id": "room_illuminance",
+      "device": "smartspace-esp32",
+      "quantity": "illuminance",
+      "unit": "lx",
+      "status": "fresh",
+      "value": 185.4,
+      "last_valid": {
+        "measurement": {
+          "schema": "smartspace.environment.measurement",
+          "version": 1,
+          "device": "smartspace-esp32",
+          "sensor_id": "room_illuminance",
+          "quantity": "illuminance",
+          "value": 185.4,
+          "unit": "lx",
+          "boot_id": "synthetic-fixture",
+          "seq": 0,
+          "measured_monotonic_us": 0
+        },
+        "received_ns": 0,
+        "received_utc": null,
+        "source": "synthetic",
+        "evidence_kind": "synthetic",
+        "capture_session_id": "environment-fixture"
+      },
+      "age_s": 0.8,
+      "expected_interval_s": 2.0,
+      "ttl_s": 10.0,
+      "configuration": {
+        "sensor_id": "room_illuminance",
+        "device": "smartspace-esp32",
+        "mqtt_node": "esp32",
+        "quantity": "illuminance",
+        "unit": "lx",
+        "expected_interval_s": 2.0,
+        "ttl_s": 10.0,
+        "min_value": 0.0,
+        "max_value": null,
+        "history_capacity": 256,
+        "topic": "smartspace/esp32/environment/room_illuminance/illuminance/v1"
+      },
+      "diagnostics": {
+        "received": 1,
+        "accepted": 1,
+        "invalid": 0,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "retained": 0,
+        "sequence_gaps": 0,
+        "callback_errors": 0,
+        "sequence_discontinuities": 0,
+        "observed_hz": null,
+        "frequency_basis": "accepted_backend_receipts",
+        "last_message": {
+          "result": "accepted",
+          "reason": null
+        },
+        "unavailable_reason": null,
+        "source_session": "synthetic-fixture"
+      },
+      "history": [
+        {
+          "kind": "measurement",
+          "at_ns": 0,
+          "value": 185.4,
+          "unit": "lx",
+          "boot_id": "synthetic-fixture",
+          "seq": 0
+        }
+      ]
+    }
+  ]
+}

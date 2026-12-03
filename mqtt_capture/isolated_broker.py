@@ -14,12 +14,16 @@ import uuid
 import paho.mqtt.client as mqtt
 
 from .record import ALL_TELEMETRY_TOPICS
+from .environment_topics import ENVIRONMENT_TOPIC, is_environment_topic
 
 
 class IsolatedBroker:
     host = "127.0.0.1"
 
-    def __init__(self, executable):
+    def __init__(self, executable, *, environment_topics=(ENVIRONMENT_TOPIC,)):
+        if len(environment_topics) > 32 or not all(is_environment_topic(t) for t in environment_topics):
+            raise ValueError('Only exact environmental telemetry topics are allowed')
+        self.topics = (*ALL_TELEMETRY_TOPICS, *dict.fromkeys(environment_topics))
         self.executable = Path(executable).resolve()
         self.port = None
         self.process = None
@@ -48,7 +52,7 @@ class IsolatedBroker:
                 raise RuntimeError("Puerto reservado no permitido")
             acl = folder / "acl"
             acl.write_text("user " + self.username + "\n" + "".join(
-                f"topic readwrite {topic}\n" for topic in ALL_TELEMETRY_TOPICS), encoding="utf-8")
+                f"topic readwrite {topic}\n" for topic in self.topics), encoding="utf-8")
             config = folder / "mosquitto.conf"
             config.write_text(
                 f"listener {self.port} 127.0.0.1\nallow_anonymous false\n"
@@ -139,7 +143,7 @@ class MqttPublisher:
             raise RuntimeError("La conexión MQTT de reproducción se ha perdido")
 
     def publish(self, topic, payload, *, qos, retain=False):
-        if topic not in ALL_TELEMETRY_TOPICS or retain is not False or type(qos) is not int or qos != 1:
+        if topic not in getattr(self.broker, 'topics', ALL_TELEMETRY_TOPICS) or retain is not False or type(qos) is not int or qos != 1:
             raise ValueError("Publicación no permitida")
         self.check()
         info = self.client.publish(topic, payload, qos=qos, retain=False)

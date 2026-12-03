@@ -32,4 +32,6 @@ def test_dashboard_assets_are_served_without_new_write_routes():
             response=client.get('/static/js/'+module)
             assert response.status_code==200 and 'javascript' in response.headers['content-type']
         assert client.post('/api/occupancy',json={}).status_code==405
-        assert client.get('/api/environment').status_code==404
+        # P3.3a adds a read-only endpoint; no synthetic sensor appears by default.
+        assert client.get('/api/environment').json()['sensors']==[]
+        assert client.post('/api/environment',json={}).status_code==405

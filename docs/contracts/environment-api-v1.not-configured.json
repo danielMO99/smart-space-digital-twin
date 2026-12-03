@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source": "live",
+  "evidence_kind": "unknown",
+  "session_id": null,
+  "time_basis": "backend_monotonic",
+  "evaluated_at_ns": 0,
+  "status": "not_configured",
+  "acquisition_connected": null,
+  "unknown_messages": 0,
+  "sensors": []
+}

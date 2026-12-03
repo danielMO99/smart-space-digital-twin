@@ -1,0 +1,142 @@
+{
+  "evidence_kind": "synthetic",
+  "valid": [
+    {
+      "schema": "smartspace.environment.measurement",
+      "version": 1,
+      "device": "smartspace-esp32",
+      "sensor_id": "room_illuminance",
+      "quantity": "illuminance",
+      "value": 185.4,
+      "unit": "lx"
+    },
+    {
+      "schema": "smartspace.environment.measurement",
+      "version": 1,
+      "device": "smartspace-esp32",
+      "sensor_id": "room_illuminance",
+      "quantity": "illuminance",
+      "value": 0,
+      "unit": "lx"
+    },
+    {
+      "schema": "smartspace.environment.measurement",
+      "version": 1,
+      "device": "smartspace-esp32",
+      "sensor_id": "room_illuminance",
+      "quantity": "illuminance",
+      "value": 185.4,
+      "unit": "lx",
+      "boot_id": "example-session",
+      "seq": 125,
+      "measured_monotonic_us": 250000000
+    }
+  ],
+  "invalid": [
+    {
+      "reason": "negative",
+      "payload": {
+        "schema": "smartspace.environment.measurement",
+        "version": 1,
+        "device": "smartspace-esp32",
+        "sensor_id": "room_illuminance",
+        "quantity": "illuminance",
+        "value": -1,
+        "unit": "lx"
+      }
+    },
+    {
+      "reason": "nonnumeric",
+      "payload": {
+        "schema": "smartspace.environment.measurement",
+        "version": 1,
+        "device": "smartspace-esp32",
+        "sensor_id": "room_illuminance",
+        "quantity": "illuminance",
+        "value": "185.4",
+        "unit": "lx"
+      }
+    },
+    {
+      "reason": "unit",
+      "payload": {
+        "schema": "smartspace.environment.measurement",
+        "version": 1,
+        "device": "smartspace-esp32",
+        "sensor_id": "room_illuminance",
+        "quantity": "illuminance",
+        "value": 185.4,
+        "unit": "lm"
+      }
+    },
+    {
+      "reason": "quantity",
+      "payload": {
+        "schema": "smartspace.environment.measurement",
+        "version": 1,
+        "device": "smartspace-esp32",
+        "sensor_id": "room_illuminance",
+        "quantity": "co2",
+        "value": 185.4,
+        "unit": "lx"
+      }
+    },
+    {
+      "reason": "version",
+      "payload": {
+        "schema": "smartspace.environment.measurement",
+        "version": 2,
+        "device": "smartspace-esp32",
+        "sensor_id": "room_illuminance",
+        "quantity": "illuminance",
+        "value": 185.4,
+        "unit": "lx"
+      }
+    },
+    {
+      "reason": "identifier",
+      "payload": {
+        "schema": "smartspace.environment.measurement",
+        "version": 1,
+        "device": "smartspace-esp32",
+        "sensor_id": "room/#",
+        "quantity": "illuminance",
+        "value": 185.4,
+        "unit": "lx"
+      }
+    },
+    {
+      "reason": "backend_metadata_not_wire",
+      "payload": {
+        "schema": "smartspace.environment.measurement",
+        "version": 1,
+        "device": "smartspace-esp32",
+        "sensor_id": "room_illuminance",
+        "quantity": "illuminance",
+        "value": 185.4,
+        "unit": "lx",
+        "received_ns": 123
+      }
+    },
+    {
+      "reason": "optional_null_not_omission",
+      "payload": {
+        "schema": "smartspace.environment.measurement",
+        "version": 1,
+        "device": "smartspace-esp32",
+        "sensor_id": "room_illuminance",
+        "quantity": "illuminance",
+        "value": 185.4,
+        "unit": "lx",
+        "boot_id": null
+      }
+    }
+  ],
+  "invalid_raw": [
+    "{\"value\":NaN}",
+    "{\"value\":Infinity}",
+    "{\"value\":1,\"value\":2}",
+    "not-json"
+  ],
+  "invalid_binary_hex": "ff"
+}

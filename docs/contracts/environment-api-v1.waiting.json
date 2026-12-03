@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "source": "live",
+  "evidence_kind": "unknown",
+  "session_id": null,
+  "time_basis": "backend_monotonic",
+  "evaluated_at_ns": 0,
+  "status": "configured",
+  "acquisition_connected": null,
+  "unknown_messages": 0,
+  "sensors": [
+    {
+      "sensor_id": "room_illuminance",
+      "device": "smartspace-esp32",
+      "quantity": "illuminance",
+      "unit": "lx",
+      "status": "waiting",
+      "value": null,
+      "last_valid": null,
+      "age_s": null,
+      "expected_interval_s": 2.0,
+      "ttl_s": 10.0,
+      "configuration": {
+        "sensor_id": "room_illuminance",
+        "device": "smartspace-esp32",
+        "mqtt_node": "esp32",
+        "quantity": "illuminance",
+        "unit": "lx",
+        "expected_interval_s": 2.0,
+        "ttl_s": 10.0,
+        "min_value": 0.0,
+        "max_value": null,
+        "history_capacity": 256,
+        "topic": "smartspace/esp32/environment/room_illuminance/illuminance/v1"
+      },
+      "diagnostics": {
+        "received": 0,
+        "accepted": 0,
+        "invalid": 0,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "retained": 0,
+        "sequence_gaps": null,
+        "callback_errors": 0,
+        "sequence_discontinuities": null,
+        "observed_hz": null,
+        "frequency_basis": "accepted_backend_receipts",
+        "last_message": null,
+        "unavailable_reason": "no_valid_measurement",
+        "source_session": null
+      },
+      "history": []
+    }
+  ]
+}

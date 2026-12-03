@@ -1,0 +1,267 @@
+{
+  "baseline-performance": {
+    "platform": "Windows; synthetic microbenchmark; no physical performance claim",
+    "passes": [
+      {
+        "radar_callback": {
+          "median_us": 566.3,
+          "p95_us": 963.0
+        },
+        "publish_with_occupancy": {
+          "median_us": 312.9,
+          "p95_us": 578.0
+        },
+        "environment": null,
+        "http": {
+          "occupancy": {
+            "median_us": 3860.05,
+            "p95_us": 5405.2
+          }
+        },
+        "traced_current_bytes": 381403,
+        "traced_peak_bytes": 386914
+      },
+      {
+        "radar_callback": {
+          "median_us": 560.65,
+          "p95_us": 976.2
+        },
+        "publish_with_occupancy": {
+          "median_us": 242.4,
+          "p95_us": 478.9
+        },
+        "environment": null,
+        "http": {
+          "occupancy": {
+            "median_us": 3776.85,
+            "p95_us": 5115.2
+          }
+        },
+        "traced_current_bytes": 222521,
+        "traced_peak_bytes": 228096
+      },
+      {
+        "radar_callback": {
+          "median_us": 512.05,
+          "p95_us": 943.6
+        },
+        "publish_with_occupancy": {
+          "median_us": 222.75,
+          "p95_us": 444.8
+        },
+        "environment": null,
+        "http": {
+          "occupancy": {
+            "median_us": 2501.5,
+            "p95_us": 4451.9
+          }
+        },
+        "traced_current_bytes": 223138,
+        "traced_peak_bytes": 228721
+      }
+    ]
+  },
+  "after-performance": {
+    "platform": "Windows; synthetic microbenchmark; no physical performance claim",
+    "passes": [
+      {
+        "radar_callback": {
+          "median_us": 389.0,
+          "p95_us": 596.4
+        },
+        "publish_with_occupancy": {
+          "median_us": 236.7,
+          "p95_us": 371.0
+        },
+        "environment": {
+          "median_us": 241.3,
+          "p95_us": 390.4
+        },
+        "http": {
+          "occupancy": {
+            "median_us": 2897.5,
+            "p95_us": 3764.2
+          },
+          "environment": {
+            "median_us": 2395.35,
+            "p95_us": 3377.4
+          }
+        },
+        "traced_current_bytes": 421452,
+        "traced_peak_bytes": 426961
+      },
+      {
+        "radar_callback": {
+          "median_us": 510.6,
+          "p95_us": 795.7
+        },
+        "publish_with_occupancy": {
+          "median_us": 296.8,
+          "p95_us": 546.3
+        },
+        "environment": {
+          "median_us": 320.8,
+          "p95_us": 539.0
+        },
+        "http": {
+          "occupancy": {
+            "median_us": 4550.65,
+            "p95_us": 6044.7
+          },
+          "environment": {
+            "median_us": 2742.5,
+            "p95_us": 3898.1
+          }
+        },
+        "traced_current_bytes": 270834,
+        "traced_peak_bytes": 276428
+      },
+      {
+        "radar_callback": {
+          "median_us": 478.35,
+          "p95_us": 723.5
+        },
+        "publish_with_occupancy": {
+          "median_us": 281.65,
+          "p95_us": 453.6
+        },
+        "environment": {
+          "median_us": 292.8,
+          "p95_us": 481.2
+        },
+        "http": {
+          "occupancy": {
+            "median_us": 2556.85,
+            "p95_us": 4346.7
+          },
+          "environment": {
+            "median_us": 2658.9,
+            "p95_us": 4139.9
+          }
+        },
+        "traced_current_bytes": 272749,
+        "traced_peak_bytes": 278332
+      }
+    ]
+  },
+  "live-before-1": {
+    "platform": "Windows; owned loopback MQTT; synthetic 60 radar reports at 11.24 Hz, environment at 0.51 Hz when supported",
+    "websocket": {
+      "count": 49,
+      "median_ms": 109.34070008806884,
+      "p95_ms": 112.17800003942102
+    },
+    "radar_callback": {
+      "count": 60,
+      "median_ms": 2.02765,
+      "p95_ms": 3.6328
+    },
+    "environment_callback": null,
+    "http": {
+      "occupancy": {
+        "count": 10,
+        "median_ms": 10.2438,
+        "p95_ms": 20.7899
+      },
+      "environment": null
+    },
+    "mqtt_accepted": 60,
+    "traced_current_bytes": 355471,
+    "traced_peak_bytes": 401719,
+    "occupancy": "OCCUPIED"
+  },
+  "live-after-1": {
+    "platform": "Windows; owned loopback MQTT; synthetic 60 radar reports at 11.24 Hz, environment at 0.51 Hz when supported",
+    "websocket": {
+      "count": 49,
+      "median_ms": 109.347999910824,
+      "p95_ms": 119.43589989095926
+    },
+    "radar_callback": {
+      "count": 60,
+      "median_ms": 1.87175,
+      "p95_ms": 3.6062
+    },
+    "environment_callback": {
+      "count": 3,
+      "median_ms": 0.3241,
+      "p95_ms": 0.3845
+    },
+    "http": {
+      "occupancy": {
+        "count": 10,
+        "median_ms": 10.63525,
+        "p95_ms": 21.6773
+      },
+      "environment": {
+        "count": 10,
+        "median_ms": 10.781649999999999,
+        "p95_ms": 14.0007
+      }
+    },
+    "mqtt_accepted": 60,
+    "traced_current_bytes": 387641,
+    "traced_peak_bytes": 430215,
+    "occupancy": "OCCUPIED"
+  },
+  "live-before-2": {
+    "platform": "Windows; owned loopback MQTT; synthetic 60 radar reports at 11.24 Hz, environment at 0.51 Hz when supported",
+    "websocket": {
+      "count": 49,
+      "median_ms": 107.4406000552699,
+      "p95_ms": 112.54350002855062
+    },
+    "radar_callback": {
+      "count": 60,
+      "median_ms": 1.6486,
+      "p95_ms": 2.6076
+    },
+    "environment_callback": null,
+    "http": {
+      "occupancy": {
+        "count": 10,
+        "median_ms": 10.40375,
+        "p95_ms": 19.8147
+      },
+      "environment": null
+    },
+    "mqtt_accepted": 60,
+    "traced_current_bytes": 320412,
+    "traced_peak_bytes": 383883,
+    "occupancy": "OCCUPIED"
+  },
+  "live-after-2": {
+    "platform": "Windows; owned loopback MQTT; synthetic 60 radar reports at 11.24 Hz, environment at 0.51 Hz when supported",
+    "websocket": {
+      "count": 49,
+      "median_ms": 106.27740004565567,
+      "p95_ms": 112.32559999916703
+    },
+    "radar_callback": {
+      "count": 60,
+      "median_ms": 1.6525500000000002,
+      "p95_ms": 2.3888
+    },
+    "environment_callback": {
+      "count": 3,
+      "median_ms": 0.3954,
+      "p95_ms": 0.4484
+    },
+    "http": {
+      "occupancy": {
+        "count": 10,
+        "median_ms": 10.818549999999998,
+        "p95_ms": 23.9102
+      },
+      "environment": {
+        "count": 10,
+        "median_ms": 10.0234,
+        "p95_ms": 14.1451
+      }
+    },
+    "mqtt_accepted": 60,
+    "traced_current_bytes": 389389,
+    "traced_peak_bytes": 428434,
+    "occupancy": "OCCUPIED"
+  }
+}

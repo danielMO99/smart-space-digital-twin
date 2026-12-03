@@ -1,0 +1,14 @@
+[
+  {
+    "sensor_id": "room_illuminance",
+    "device": "smartspace-esp32",
+    "mqtt_node": "esp32",
+    "quantity": "illuminance",
+    "unit": "lx",
+    "expected_interval_s": 2.0,
+    "ttl_s": 10.0,
+    "min_value": 0,
+    "max_value": null,
+    "history_capacity": 256
+  }
+]

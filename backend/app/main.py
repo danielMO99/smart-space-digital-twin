@@ -22,6 +22,8 @@ from typing import Literal
 from simulator.simulate_radar import load_config, make_frame
 from backend.app.occupancy import OccupancyConfig, OccupancyEngine
 from backend.app.occupancy.adapter import OccupancyAdapter
+from backend.app.environment import Environment, load_configs
+from backend.app.environment.fixtures import SCENARIOS, fixture_environment, run_fixture
 
 OCCUPANCY_WATCH_INTERVAL_S = 0.1
 
@@ -225,7 +227,13 @@ async def simulate(hub):
             )
 
 
-def create_app(config_path=None, *, replay_session=None):
+async def watch_environment(hub):
+    while True:
+        hub.environment.tick()
+        await asyncio.sleep(.1)
+
+
+def create_app(config_path=None, *, replay_session=None, environment_configs=None, environment_fixture=None):
     @asynccontextmanager
     async def lifespan(app):
         config = load_config() if config_path is None else load_config(config_path)
@@ -239,6 +247,16 @@ def create_app(config_path=None, *, replay_session=None):
         mode = "replay" if replay_session is not None else os.getenv("SMARTSPACE_SOURCE", "simulator").lower()
         app.state.source_mode = mode
         hub.occupancy.source = mode
+        configs = load_configs(environment_configs if environment_configs is not None else
+                               json.loads(os.getenv('SMARTSPACE_ENVIRONMENT_CONFIG', '[]')))
+        fixture = environment_fixture or os.getenv('SMARTSPACE_ENVIRONMENT_FIXTURE')
+        if fixture and (mode != 'simulator' or fixture not in SCENARIOS):
+            raise ValueError('Environmental fixtures require simulator mode and an explicit known scenario')
+        hub.environment = Environment(configs, source='live' if mode == 'ld2450' else mode)
+        fixture_task = None
+        if fixture:
+            hub.environment, fixture_clock = fixture_environment(configs)
+            fixture_task = asyncio.create_task(run_fixture(hub, hub.environment, fixture_clock, fixture))
 
         if mode == "simulator":
             if config["simulation"]["enabled"]:
@@ -260,9 +278,15 @@ def create_app(config_path=None, *, replay_session=None):
             )
         app.state.producer = task
         occupancy_task = asyncio.create_task(watch_occupancy(hub))
+        environment_task = asyncio.create_task(watch_environment(hub))
         try:
             yield
         finally:
+            for extra_task in (fixture_task, environment_task):
+                if extra_task is not None:
+                    extra_task.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await extra_task
             occupancy_task.cancel()
             with suppress(asyncio.CancelledError):
                 await occupancy_task
@@ -326,6 +350,10 @@ def create_app(config_path=None, *, replay_session=None):
         # Transport identity only: JSON and deterministic engine semantics are unchanged.
         return JSONResponse(snapshot, headers={'X-Occupancy-Evaluation': evaluation,
                                                'Cache-Control': 'no-store'})
+
+    @app.get('/api/environment')
+    async def environment():
+        return JSONResponse(app.state.hub.environment.snapshot(), headers={'Cache-Control': 'no-store'})
 
     @app.get("/api/room")
     async def room():

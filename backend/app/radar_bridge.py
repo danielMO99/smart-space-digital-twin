@@ -58,7 +58,7 @@ async def run_radar(hub, *, replay_session=None):
     """Recibe MQTT y publica el estado en FastAPI."""
 
     consumer = replay_session.consumer if replay_session is not None else mqtt_consumer.MQTTConsumer(
-        mode=os.getenv("SMARTSPACE_ACQUISITION", "legacy"))
+        mode=os.getenv("SMARTSPACE_ACQUISITION", "legacy"), environment=getattr(hub, "environment", None))
     ws_hz = replay_session.ws_hz if replay_session is not None else float(os.getenv("SMARTSPACE_WS_HZ", "10"))
     if not math.isfinite(ws_hz) or not 0 < ws_hz <= 100:
         raise ValueError("WebSocket frequency must be in (0, 100] Hz")
