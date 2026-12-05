@@ -1,0 +1,880 @@
+{
+  "rows": [
+    {
+      "label": "◇ DESCONOCIDO",
+      "internal": "Sin decisión disponible · UNKNOWN",
+      "raw": "Desconocido",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 0,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 0 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 628,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "unknown"
+    },
+    {
+      "label": "◇ DESCONOCIDO",
+      "internal": "Confirmando presencia · OCCUPANCY_PENDING",
+      "raw": "1",
+      "remaining": "0.5 s restantes",
+      "progressVisible": true,
+      "events": 1,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 1 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 634,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "presence"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "occupied"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Confirmando ausencia · VACANCY_PENDING",
+      "raw": "0",
+      "remaining": "25.0 s restantes",
+      "progressVisible": true,
+      "events": 3,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 3 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "absence"
+    },
+    {
+      "label": "○ DESOCUPADO",
+      "internal": "Ausencia confirmada · VACANT",
+      "raw": "0",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 6,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 6 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 664,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "vacant"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 4,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 4 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 652,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "recovered"
+    },
+    {
+      "label": "◇ DESCONOCIDO",
+      "internal": "Sin decisión disponible · UNKNOWN",
+      "raw": "0",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 0,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 0 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 628,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "initial-empty"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Confirmando ausencia · VACANCY_PENDING",
+      "raw": "1",
+      "remaining": "30.0 s restantes",
+      "progressVisible": true,
+      "events": 5,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 5 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 658,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "outside"
+    },
+    {
+      "label": "◇ DESCONOCIDO",
+      "internal": "Sin decisión disponible · UNKNOWN",
+      "raw": "Desconocido",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 7,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 7 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 670,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "stale"
+    },
+    {
+      "label": "◇ NO DISPONIBLE",
+      "internal": "Estado actual sin verificar",
+      "raw": "Desconocido",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 7,
+      "source": "FUENTE NO DISPONIBLE",
+      "coverage": "1 muestras en ventana · 7 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado. La consulta actual no está verificada; se conserva solo el histórico identificado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 670,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "api-error"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "api-error-recovery"
+    },
+    {
+      "label": "◇ NO DISPONIBLE",
+      "internal": "Estado actual sin verificar",
+      "raw": "Desconocido",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "FUENTE NO DISPONIBLE",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado. La consulta actual no está verificada; se conserva solo el histórico identificado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "malformed"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "malformed-recovery"
+    },
+    {
+      "label": "◇ NO DISPONIBLE",
+      "internal": "Estado actual sin verificar",
+      "raw": "Desconocido",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "FUENTE NO DISPONIBLE",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado. La consulta actual no está verificada; se conserva solo el histórico identificado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "slow"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "slow-recovery"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "filtered"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Confirmando ausencia · VACANCY_PENDING",
+      "raw": "0",
+      "remaining": "25.0 s restantes",
+      "progressVisible": true,
+      "events": 3,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 3 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 1920,
+      "scrollWidth": 1905,
+      "case": "responsive-1920"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Confirmando ausencia · VACANCY_PENDING",
+      "raw": "0",
+      "remaining": "25.0 s restantes",
+      "progressVisible": true,
+      "events": 3,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 3 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "responsive-1366"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Confirmando ausencia · VACANCY_PENDING",
+      "raw": "0",
+      "remaining": "25.0 s restantes",
+      "progressVisible": true,
+      "events": 3,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 3 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 768,
+      "scrollWidth": 753,
+      "case": "responsive-768"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Confirmando ausencia · VACANCY_PENDING",
+      "raw": "0",
+      "remaining": "25.0 s restantes",
+      "progressVisible": true,
+      "events": 3,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 3 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 390,
+      "scrollWidth": 375,
+      "case": "responsive-390"
+    },
+    {
+      "label": "○ DESOCUPADO",
+      "internal": "Ausencia confirmada · VACANT",
+      "raw": "0",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 1,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 1 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 634,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-initial_empty"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-entry"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-seated_zero_radial_speed"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 4,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 4 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 652,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-loss_1s"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 4,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 4 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 652,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-loss_10s"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 6,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 6 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 664,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-loss_31s"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-two_to_one"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-slot_exchange"
+    },
+    {
+      "label": "○ DESOCUPADO",
+      "internal": "Ausencia confirmada · VACANT",
+      "raw": "0",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 4,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 4 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 652,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-exit_all"
+    },
+    {
+      "label": "◇ DESCONOCIDO",
+      "internal": "Sin decisión disponible · UNKNOWN",
+      "raw": "Desconocido",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 3,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 3 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-radar_silence"
+    },
+    {
+      "label": "◇ DESCONOCIDO",
+      "internal": "Sin decisión disponible · UNKNOWN",
+      "raw": "Desconocido",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 3,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 3 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-broker_disconnected"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 5,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 5 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 658,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-communication_recovery"
+    },
+    {
+      "label": "○ DESOCUPADO",
+      "internal": "Ausencia confirmada · VACANT",
+      "raw": "0",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 3,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 3 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "scenario-brief_positive_0_2s"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Confirmando ausencia · VACANCY_PENDING",
+      "raw": "0",
+      "remaining": "27.1 s restantes",
+      "progressVisible": true,
+      "events": 3,
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "coverage": "1 muestras en ventana · 3 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "replay-paused"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Confirmando ausencia · VACANCY_PENDING",
+      "raw": "0",
+      "remaining": "27.1 s restantes",
+      "progressVisible": true,
+      "events": 3,
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "coverage": "1 muestras en ventana · 3 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "replay-still-paused"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Confirmando ausencia · VACANCY_PENDING",
+      "raw": "0",
+      "remaining": "22.1 s restantes",
+      "progressVisible": true,
+      "events": 3,
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "coverage": "2 muestras en ventana · 3 eventos del motor · 1 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "none",
+        "none",
+        "none"
+      ],
+      "nodes": 646,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "replay-10x"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 4,
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "coverage": "3 muestras en ventana · 4 eventos del motor · 2 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 652,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "replay-resumed-paused"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 4,
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "coverage": "3 muestras en ventana · 4 eventos del motor · 2 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 652,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "replay-frozen"
+    },
+    {
+      "label": "◇ DESCONOCIDO",
+      "internal": "Confirmando presencia · OCCUPANCY_PENDING",
+      "raw": "1",
+      "remaining": "0.5 s restantes",
+      "progressVisible": true,
+      "events": 1,
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "coverage": "1 muestras en ventana · 1 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 634,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "replay-restarted"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "window-300"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "window-900"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "window-60"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 6,
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "coverage": "8 muestras en ventana · 6 eventos del motor · 7 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 664,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "timeline-accelerated-loss"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "2",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 4,
+      "source": "REPLAY · CAPTURA FÍSICA",
+      "coverage": "1 muestras en ventana · 4 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "inline"
+      ],
+      "nodes": 652,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "P2-E03-A.mqtt.jsonl"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "3",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 2,
+      "source": "REPLAY · CAPTURA FÍSICA",
+      "coverage": "1 muestras en ventana · 2 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "inline",
+        "inline"
+      ],
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "P2-E03-B.mqtt.jsonl"
+    },
+    {
+      "label": "● OCUPADO",
+      "internal": "Presencia confirmada · OCCUPIED",
+      "raw": "1",
+      "remaining": "No aplicable",
+      "progressVisible": false,
+      "events": 4,
+      "source": "REPLAY · CAPTURA FÍSICA",
+      "coverage": "1 muestras en ventana · 4 eventos del motor · 0 huecos entre muestras. Nueva fuente o evaluación: histórico del navegador reiniciado.",
+      "markers": [
+        "inline",
+        "none",
+        "none"
+      ],
+      "nodes": 652,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "P2-E03-C.mqtt.jsonl"
+    }
+  ],
+  "exceptions": [],
+  "evidence": "Browser test fixture unless actual-app / physical replay explicitly indicated"
+}

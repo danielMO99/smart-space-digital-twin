@@ -4,7 +4,7 @@ import {validateOccupancy,occupancyView,OccupancySeries,timelinePaths,duration,s
   INTERNAL,EFFECTIVE,reasonLabel,POLL_INTERVAL_MS,API_MAX_AGE_MS} from './occupancy.mjs';
 
 // Panel owns its DOM and lifecycle; it never receives or changes positions/filters.
-export function mountOccupancy({root,temporal,mapIndicator,fetcher=fetch}) {
+export function mountOccupancy({root,temporal,mapIndicator,fetcher=fetch,onSnapshot=()=>{}}) {
   const doc=root.ownerDocument, series=new OccupancySeries();
   let runtime=null,seconds=60,expired=null,request=0,stopped=false,selection=null,eventKey='';
   root.replaceChildren();temporal.replaceChildren();
@@ -134,11 +134,11 @@ export function mountOccupancy({root,temporal,mapIndicator,fetcher=fetch}) {
   const onWindow=()=>{seconds=Number(windowSelect.value);selection=null;renderTimeline();};
   const onSample=()=>{const samples=series.timeline(seconds).samples;selection=samples[Number(slider.value)]?.t??null;renderSample(samples);};
   windowSelect.addEventListener('change',onWindow);slider.addEventListener('input',onSample);
-  const fail=()=>{if(stopped)return;series.fail();render();};
+  const fail=()=>{if(stopped)return;series.fail();onSnapshot(null);render();};
   const stopPoll=poll({url:'/api/occupancy',fetcher,interval:POLL_INTERVAL_MS,timeout:2000,
     parse:validateOccupancy,onPending:()=>request++,onError:fail,onData:s=>{
       if(!series.accept(s,request)){fail();return;}
-      clearTimeout(expired);expired=setTimeout(fail,API_MAX_AGE_MS);render();
+      clearTimeout(expired);expired=setTimeout(fail,API_MAX_AGE_MS);onSnapshot(s);render();
     }});
   return {setRuntime(value){runtime=value;if(series.current)setText(source,sourceLabel(series.current,runtime));},
     destroy(){stopped=true;stopPoll();clearTimeout(expired);windowSelect.removeEventListener('change',onWindow);slider.removeEventListener('input',onSample);}};

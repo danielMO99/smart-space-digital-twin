@@ -23,9 +23,17 @@ from simulator.simulate_radar import load_config, make_frame
 from backend.app.occupancy import OccupancyConfig, OccupancyEngine
 from backend.app.occupancy.adapter import OccupancyAdapter
 from backend.app.environment import Environment, load_configs
-from backend.app.environment.fixtures import SCENARIOS, fixture_environment, run_fixture
+from backend.app.environment.fixtures import SCENARIOS
+from backend.app.environment.simulation import SyntheticEnvironment
 
 OCCUPANCY_WATCH_INTERVAL_S = 0.1
+
+
+class EnvironmentControl(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+    sensor_id: str
+    action: Literal["value", "loss", "recover", "darkness", "low", "high", "rising", "falling", "step", "invalid", "loss_recovery"]
+    value: float | None = Field(default=None, strict=True, ge=0)
 
 
 class Target(BaseModel):
@@ -254,9 +262,16 @@ def create_app(config_path=None, *, replay_session=None, environment_configs=Non
             raise ValueError('Environmental fixtures require simulator mode and an explicit known scenario')
         hub.environment = Environment(configs, source='live' if mode == 'ld2450' else mode)
         fixture_task = None
+        app.state.environment_simulation = None
+        app.state.environment_ref = None
+        app.state.environment_evaluation = None
+        app.state.timeline_refs = None
+        app.state.timeline_id = None
         if fixture:
-            hub.environment, fixture_clock = fixture_environment(configs)
-            fixture_task = asyncio.create_task(run_fixture(hub, hub.environment, fixture_clock, fixture))
+            producer = SyntheticEnvironment(configs, fixture)
+            app.state.environment_simulation = producer
+            hub.environment = producer.environment
+            fixture_task = asyncio.create_task(producer.run(hub))
 
         if mode == "simulator":
             if config["simulation"]["enabled"]:
@@ -338,6 +353,16 @@ def create_app(config_path=None, *, replay_session=None, environment_configs=Non
             acquisition = hub.diagnostics.snapshot()
         return dict(schema_version=1, service=service, acquisition=acquisition)
 
+    def timeline_identity():
+        hub = app.state.hub
+        refs = (hub.environment, hub.occupancy)
+        if app.state.timeline_refs != refs:
+            app.state.timeline_refs = refs
+            app.state.timeline_id = uuid.uuid4().hex
+        # Both replay drivers share the capture scheduler. Live clocks share monotonic.
+        # Fixture virtual time and simulator occupancy time deliberately do not match.
+        return app.state.timeline_id
+
     @app.get('/api/occupancy')
     async def occupancy():
         hub = app.state.hub
@@ -349,11 +374,30 @@ def create_app(config_path=None, *, replay_session=None, environment_configs=Non
             evaluation = app.state.occupancy_evaluation_id
         # Transport identity only: JSON and deterministic engine semantics are unchanged.
         return JSONResponse(snapshot, headers={'X-Occupancy-Evaluation': evaluation,
-                                               'Cache-Control': 'no-store'})
+                                               'Cache-Control': 'no-store',
+                                               'X-Smartspace-Timeline': timeline_identity()})
 
     @app.get('/api/environment')
     async def environment():
-        return JSONResponse(app.state.hub.environment.snapshot(), headers={'Cache-Control': 'no-store'})
+        engine = app.state.hub.environment
+        if app.state.environment_ref is not engine:
+            app.state.environment_ref = engine
+            app.state.environment_evaluation = uuid.uuid4().hex
+        return JSONResponse(engine.snapshot(), headers={'Cache-Control': 'no-store',
+            'X-Environment-Evaluation': app.state.environment_evaluation,
+            'X-Smartspace-Timeline': timeline_identity()})
+
+    @app.post('/api/simulation/environment')
+    async def control_environment(request: EnvironmentControl):
+        producer = app.state.environment_simulation
+        if app.state.source_mode != 'simulator' or producer is None:
+            return JSONResponse(status_code=409, content={'detail': 'Requiere fuente ambiental sintética explícita'})
+        if request.sensor_id not in producer.channels:
+            return JSONResponse(status_code=404, content={'detail': 'Sensor no configurado'})
+        if request.action == 'value' and request.value is None:
+            return JSONResponse(status_code=422, content={'detail': 'Falta valor sintético'})
+        producer.control(request.sensor_id, request.action, request.value)
+        return {'status': 'accepted', 'source': 'synthetic'}
 
     @app.get("/api/room")
     async def room():
@@ -365,6 +409,8 @@ def create_app(config_path=None, *, replay_session=None, environment_configs=Non
             return replay_session.snapshot()
         consumer = getattr(app.state.hub, "consumer", None)
         result = {"mode": app.state.source_mode}
+        if app.state.environment_simulation is not None:
+            result["environment_simulation"] = True
         if app.state.source_mode == "ld2450":
             result["acquisition_mode"] = None if consumer is None else consumer.mode
         return result

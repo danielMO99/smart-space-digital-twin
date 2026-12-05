@@ -1,0 +1,282 @@
+[
+  {
+    "schema_version": 1,
+    "source": "replay",
+    "evidence_kind": "synthetic",
+    "session_id": "00000000-0000-4000-8000-000000000033",
+    "time_basis": "mqtt_receive",
+    "evaluated_at_ns": 16000000000,
+    "status": "configured",
+    "acquisition_connected": true,
+    "unknown_messages": 0,
+    "sensors": [
+      {
+        "sensor_id": "room_illuminance",
+        "device": "smartspace-esp32",
+        "quantity": "illuminance",
+        "unit": "lx",
+        "status": "fresh",
+        "value": 150.5,
+        "last_valid": {
+          "measurement": {
+            "schema": "smartspace.environment.measurement",
+            "version": 1,
+            "device": "smartspace-esp32",
+            "sensor_id": "room_illuminance",
+            "quantity": "illuminance",
+            "value": 150.5,
+            "unit": "lx",
+            "boot_id": "fixture",
+            "seq": 151
+          },
+          "received_ns": 15000000000,
+          "received_utc": "2027-01-15T08:00:15.000000Z",
+          "source": "replay",
+          "evidence_kind": "synthetic",
+          "capture_session_id": "00000000-0000-4000-8000-000000000033"
+        },
+        "age_s": 1,
+        "expected_interval_s": 2,
+        "ttl_s": 10,
+        "configuration": {
+          "sensor_id": "room_illuminance",
+          "device": "smartspace-esp32",
+          "mqtt_node": "esp32",
+          "quantity": "illuminance",
+          "unit": "lx",
+          "expected_interval_s": 2,
+          "ttl_s": 10,
+          "min_value": 0,
+          "max_value": null,
+          "history_capacity": 256,
+          "topic": "smartspace/esp32/environment/room_illuminance/illuminance/v1"
+        },
+        "diagnostics": {
+          "received": 3,
+          "accepted": 3,
+          "invalid": 0,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "retained": 0,
+          "sequence_gaps": 148,
+          "callback_errors": 0,
+          "sequence_discontinuities": 148,
+          "observed_hz": null,
+          "frequency_basis": "accepted_backend_receipts",
+          "last_message": {
+            "result": "accepted",
+            "reason": null
+          },
+          "unavailable_reason": null,
+          "source_session": "fixture"
+        },
+        "history": [
+          {
+            "kind": "measurement",
+            "at_ns": 0,
+            "value": 0.5,
+            "unit": "lx",
+            "boot_id": "fixture",
+            "seq": 1
+          },
+          {
+            "kind": "discontinuity",
+            "at_ns": 2000000000,
+            "reason": "sequence_gap",
+            "missing": 19
+          },
+          {
+            "kind": "measurement",
+            "at_ns": 2000000000,
+            "value": 20.5,
+            "unit": "lx",
+            "boot_id": "fixture",
+            "seq": 21
+          },
+          {
+            "kind": "discontinuity",
+            "at_ns": 12000000000,
+            "reason": "ttl_expired"
+          },
+          {
+            "kind": "discontinuity",
+            "at_ns": 15000000000,
+            "reason": "sequence_gap",
+            "missing": 129
+          },
+          {
+            "kind": "measurement",
+            "at_ns": 15000000000,
+            "value": 150.5,
+            "unit": "lx",
+            "boot_id": "fixture",
+            "seq": 151
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "state": "OCCUPIED",
+    "effective_occupancy": "OCCUPIED",
+    "observation_status": "positive",
+    "source": "replay",
+    "session_id": "d421040d-993a-4eb2-9931-c26279ec87cd",
+    "time_basis": "mqtt_receive",
+    "snapshot_at_ns": 16000000000,
+    "raw_target_count": 1,
+    "relevant_target_count": 1,
+    "observation_sequence": 161,
+    "last_valid_observation_at": 16000000000,
+    "last_positive_observation_at": 16000000000,
+    "last_valid_observation_timestamp": "2027-01-15T08:00:16.000000Z",
+    "time_since_last_positive_s": 0,
+    "state_duration_s": 15.5,
+    "occupied_duration_s": 15.5,
+    "pending_confirmation_remaining_s": null,
+    "pending_confirmation_kind": null,
+    "last_transition": {
+      "event_id": 2,
+      "previous_state": "OCCUPANCY_PENDING",
+      "state": "OCCUPIED",
+      "previous_effective_occupancy": "UNKNOWN",
+      "effective_occupancy": "OCCUPIED",
+      "at_ns": 500000000,
+      "timestamp": "2027-01-15T08:00:00.500000Z",
+      "source": "replay",
+      "session_id": "d421040d-993a-4eb2-9931-c26279ec87cd",
+      "reason": "presence_confirmed",
+      "relevant_target_count": 1,
+      "previous_state_duration_s": 0.5,
+      "configuration": {
+        "presence_confirmation_s": 0.5,
+        "absence_confirmation_s": 30,
+        "telemetry_ttl_s": 2,
+        "minimum_relevant_targets": 1,
+        "history_capacity": 256
+      },
+      "observation_sequence": 6
+    },
+    "transition_reason": "presence_confirmed",
+    "configuration": {
+      "presence_confirmation_s": 0.5,
+      "absence_confirmation_s": 30,
+      "telemetry_ttl_s": 2,
+      "minimum_relevant_targets": 1,
+      "history_capacity": 256
+    },
+    "transition_count": 2,
+    "history": [
+      {
+        "event_id": 1,
+        "previous_state": "UNKNOWN",
+        "state": "OCCUPANCY_PENDING",
+        "previous_effective_occupancy": "UNKNOWN",
+        "effective_occupancy": "UNKNOWN",
+        "at_ns": 0,
+        "timestamp": "2027-01-15T08:00:00.000000Z",
+        "source": "replay",
+        "session_id": "d421040d-993a-4eb2-9931-c26279ec87cd",
+        "reason": "positive_candidate",
+        "relevant_target_count": 1,
+        "previous_state_duration_s": 0,
+        "configuration": {
+          "presence_confirmation_s": 0.5,
+          "absence_confirmation_s": 30,
+          "telemetry_ttl_s": 2,
+          "minimum_relevant_targets": 1,
+          "history_capacity": 256
+        },
+        "observation_sequence": 1
+      },
+      {
+        "event_id": 2,
+        "previous_state": "OCCUPANCY_PENDING",
+        "state": "OCCUPIED",
+        "previous_effective_occupancy": "UNKNOWN",
+        "effective_occupancy": "OCCUPIED",
+        "at_ns": 500000000,
+        "timestamp": "2027-01-15T08:00:00.500000Z",
+        "source": "replay",
+        "session_id": "d421040d-993a-4eb2-9931-c26279ec87cd",
+        "reason": "presence_confirmed",
+        "relevant_target_count": 1,
+        "previous_state_duration_s": 0.5,
+        "configuration": {
+          "presence_confirmation_s": 0.5,
+          "absence_confirmation_s": 30,
+          "telemetry_ttl_s": 2,
+          "minimum_relevant_targets": 1,
+          "history_capacity": 256
+        },
+        "observation_sequence": 6
+      }
+    ]
+  },
+  {
+    "mode": "replay",
+    "capture_name": "p33a-combined.synthetic.mqtt.jsonl",
+    "source_sha256": "ce545e7f34fd2d6f94106ce42e45f1f624be80ba67d5b14454bf28b971e8fe54",
+    "speed": "10",
+    "evidence_kind": "synthetic",
+    "phase": "complete",
+    "consumer_received": 164,
+    "consumer_errors": 0,
+    "consumer_connected": true,
+    "states_generated": 76,
+    "states_with_targets": 34,
+    "max_targets": 1,
+    "observed_slots": [
+      1
+    ],
+    "summary": {
+      "mode": "replay",
+      "dry_run": false,
+      "records_read": 166,
+      "messages_read": 164,
+      "published": 164,
+      "planned": 0,
+      "omitted_retained": 0,
+      "not_replayed": 0,
+      "events_observed": 0,
+      "errors": 0,
+      "source_errors": 0,
+      "source_incomplete": false,
+      "status": "complete",
+      "source_sha256": "ce545e7f34fd2d6f94106ce42e45f1f624be80ba67d5b14454bf28b971e8fe54",
+      "normalized_sha256": "6a2ccad5f90d7248ccc45ff19a3a3a131d4d65e3c2ab61098b71fbdcef11cc9c",
+      "publish_qos": 1,
+      "frame_analysis": {
+        "valid": 161,
+        "invalid": 0,
+        "sessions": 1,
+        "target_counts": {
+          "1": 161
+        },
+        "issues": {},
+        "silence_threshold_us": 500000
+      },
+      "timing_basis": "mqtt_receive",
+      "omitted_invalid_frames": 0,
+      "omitted_unknown_retain": 0
+    },
+    "acquisition_mode": "frames",
+    "acquisition_counters": {
+      "received": 161,
+      "accepted": 161,
+      "invalid": 0,
+      "retained": 0,
+      "unexpected": 0,
+      "duplicate": 0,
+      "conflicting_duplicate": 0,
+      "out_of_order": 0,
+      "clock_regression": 0,
+      "retired_boot": 0,
+      "boot_changes": 0,
+      "sequence_gaps": 0,
+      "missing_sequences": 0
+    },
+    "ws_hz": 10
+  }
+]

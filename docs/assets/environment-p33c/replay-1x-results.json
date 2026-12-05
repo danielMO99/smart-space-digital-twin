@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "values": [
+        "150,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "mqtt_receive · t=16 s · reloj del backend; no avanza localmente",
+      "comparison": "Reloj común verificado por la API. Ocupación: verde = ocupado, gris = desocupado, ámbar = desconocido. Evidencia: verde = disponible, rosa = no disponible. Solo instantes observados.",
+      "coverage": [
+        "3 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "● Funcionamiento normal",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "actual-combined-replay"
+    },
+    {
+      "values": [
+        "150,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "mqtt_receive · t=16 s · reloj del backend; no avanza localmente",
+      "comparison": "Reloj común verificado por la API. Ocupación: verde = ocupado, gris = desocupado, ámbar = desconocido. Evidencia: verde = disponible, rosa = no disponible. Solo instantes observados.",
+      "coverage": [
+        "3 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Telemetría caducada",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "actual-replay-eof-frozen"
+    }
+  ],
+  "exceptions": [],
+  "evidence": "Local synthetic fixture or explicit actual synthetic app; not physical measurements"
+}

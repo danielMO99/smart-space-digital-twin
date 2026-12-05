@@ -80,3 +80,18 @@ main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:v
 #occupancy-events small{display:block;font-size:.64rem;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;margin-top:4px}
 @media(max-width:800px){main{display:flex;flex-direction:column;align-items:stretch}.twin-column,.side-panel{display:contents}.map-panel{order:0}#occupancy-panel{order:1}#occupancy-temporal{order:2}.targets-panel{order:3}.controls-panel{order:4}.spatial-panel{order:5}.monitor-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.monitor-metrics>div:nth-child(3){grid-column:auto}}
 @media(max-width:480px){.monitor-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.monitor-metrics>div:nth-child(3){grid-column:1/-1}.occupancy-chart{grid-template-columns:74px minmax(0,1fr)}.occupancy-lanes{font-size:.66rem}.occupancy-lanes span{padding-left:6px}.occupancy-axis{margin-left:74px}.occupancy-progress{grid-template-columns:1fr}.occupancy-progress span{text-align:right}.occupancy-decision{font-size:1.6rem}}
+
+/* P3.3c: sensor cards never write to the floor or radar health. */
+.environment-empty{margin-top:16px;line-height:1.6;color:var(--muted)}
+.environment-card{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.environment-card h3{margin-bottom:5px}.environment-card p{line-height:1.6}
+.environment-value{display:block;font-size:clamp(1.7rem,2.4vw,2.4rem);line-height:1.6;font-variant-numeric:tabular-nums;color:var(--accent)}
+.environment-status{font-size:.85rem;margin-bottom:8px}.environment-diagnostics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.environment-form{display:grid;gap:8px;margin:12px 0}.environment-form input{width:100%;min-height:40px;padding:8px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px}
+.environment-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.environment-actions button{font-size:.78rem}
+.environment-graph{margin-top:20px;min-width:0}.environment-graph h3{font-size:.82rem;overflow-wrap:anywhere}
+.environment-chart{display:block;width:100%;height:230px;margin:10px 0;background:var(--bg);border-radius:8px}.environment-chart text{font-size:11px}
+.environment-chart [data-series=points],.environment-chart [data-series=occupied],.environment-chart [data-series=available]{fill:var(--accent)}
+.environment-chart [data-series=vacant]{fill:#b1bfcc}.environment-chart [data-series=unknown]{fill:var(--warning)}
+.environment-chart [data-series=unavailable]{fill:var(--critical)}.environment-chart [data-series=stale]{fill:#ffca7633}.environment-chart [data-series=gap]{fill:#ff9ca833}
+@media(max-width:800px){#occupancy-panel{order:-3}#environment-panel{order:-2}.map-panel{order:-1}#environment-temporal{order:1}#occupancy-temporal{order:2}}

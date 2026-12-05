@@ -1,0 +1,699 @@
+{
+  "rows": [
+    {
+      "values": [],
+      "statuses": [],
+      "source": "ADQUISICIÓN REAL · conexión física no inferida",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "backend_monotonic · t=792.290,69 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 640,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "not-configured"
+    },
+    {
+      "values": [
+        "—"
+      ],
+      "statuses": [
+        "Esperando mediciones"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "Histórico vacío: sin cobertura disponible."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "waiting"
+    },
+    {
+      "values": [
+        "15,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "low"
+    },
+    {
+      "values": [
+        "1200,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "high"
+    },
+    {
+      "values": [
+        "0 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "zero"
+    },
+    {
+      "values": [
+        "—"
+      ],
+      "statuses": [
+        "Caducada"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=12 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "stale"
+    },
+    {
+      "values": [
+        "—"
+      ],
+      "statuses": [
+        "Adquisición desconectada"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "disconnected"
+    },
+    {
+      "values": [
+        "220,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=15 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "2 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "recovered"
+    },
+    {
+      "values": [
+        "185,4 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "invalid"
+    },
+    {
+      "values": [
+        "185,4 lx",
+        "195,4 lx"
+      ],
+      "statuses": [
+        "Vigente",
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido.",
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 808,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "multiple"
+    },
+    {
+      "values": [
+        "—"
+      ],
+      "statuses": [
+        "Caducada"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=12 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "occupied-environment-stale"
+    },
+    {
+      "values": [
+        "15,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "○ DESOCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 748,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "vacant-environment-fresh"
+    },
+    {
+      "values": [
+        "—"
+      ],
+      "statuses": [
+        "API no disponible · valor actual desconocido"
+      ],
+      "source": "PROCEDENCIA NO VERIFICADA",
+      "api": "× API ambiental no disponible",
+      "empty": "No se puede consultar el registro ambiental. Reintento automático.",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente · histórico, API no verificada",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "api-error"
+    },
+    {
+      "values": [
+        "15,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "api-error-recovery"
+    },
+    {
+      "values": [
+        "—"
+      ],
+      "statuses": [
+        "API no disponible · valor actual desconocido"
+      ],
+      "source": "PROCEDENCIA NO VERIFICADA",
+      "api": "× API ambiental no disponible",
+      "empty": "No se puede consultar el registro ambiental. Reintento automático.",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente · histórico, API no verificada",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "malformed"
+    },
+    {
+      "values": [
+        "15,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "malformed-recovery"
+    },
+    {
+      "values": [
+        "—"
+      ],
+      "statuses": [
+        "API no disponible · valor actual desconocido"
+      ],
+      "source": "PROCEDENCIA NO VERIFICADA",
+      "api": "× API ambiental no disponible",
+      "empty": "No se puede consultar el registro ambiental. Reintento automático.",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente · histórico, API no verificada",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "slow"
+    },
+    {
+      "values": [
+        "15,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "slow-recovery"
+    },
+    {
+      "values": [
+        "—"
+      ],
+      "statuses": [
+        "Caducada"
+      ],
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "mqtt_receive · t=12 s · reloj del backend; no avanza localmente",
+      "comparison": "Reloj común verificado por la API. Ocupación: verde = ocupado, gris = desocupado, ámbar = desconocido. Evidencia: verde = disponible, rosa = no disponible. Solo instantes observados.",
+      "coverage": [
+        "2 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "combined-replay-stale"
+    },
+    {
+      "values": [
+        "—"
+      ],
+      "statuses": [
+        "Caducada"
+      ],
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "mqtt_receive · t=12 s · reloj del backend; no avanza localmente",
+      "comparison": "Reloj común verificado por la API. Ocupación: verde = ocupado, gris = desocupado, ámbar = desconocido. Evidencia: verde = disponible, rosa = no disponible. Solo instantes observados.",
+      "coverage": [
+        "2 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "combined-replay-paused"
+    },
+    {
+      "values": [
+        "150,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "mqtt_receive · t=16 s · reloj del backend; no avanza localmente",
+      "comparison": "Reloj común verificado por la API. Ocupación: verde = ocupado, gris = desocupado, ámbar = desconocido. Evidencia: verde = disponible, rosa = no disponible. Solo instantes observados.",
+      "coverage": [
+        "3 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "combined-replay-recovery"
+    },
+    {
+      "values": [
+        "0,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "mqtt_receive · t=0 s · reloj del backend; no avanza localmente",
+      "comparison": "Reloj común verificado por la API. Ocupación: verde = ocupado, gris = desocupado, ámbar = desconocido. Evidencia: verde = disponible, rosa = no disponible. Solo instantes observados.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "◇ DESCONOCIDO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 718,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "replay-restart"
+    },
+    {
+      "values": [
+        "0,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "mqtt_receive · t=0 s · reloj del backend; no avanza localmente",
+      "comparison": "Reloj común verificado por la API. Ocupación: verde = ocupado, gris = desocupado, ámbar = desconocido. Evidencia: verde = disponible, rosa = no disponible. Solo instantes observados.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "◇ DESCONOCIDO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 718,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "window-60"
+    },
+    {
+      "values": [
+        "0,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "mqtt_receive · t=0 s · reloj del backend; no avanza localmente",
+      "comparison": "Reloj común verificado por la API. Ocupación: verde = ocupado, gris = desocupado, ámbar = desconocido. Evidencia: verde = disponible, rosa = no disponible. Solo instantes observados.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "◇ DESCONOCIDO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 718,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "window-900"
+    },
+    {
+      "values": [
+        "0,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "REPLAY · CAPTURA SINTÉTICA",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "mqtt_receive · t=0 s · reloj del backend; no avanza localmente",
+      "comparison": "Reloj común verificado por la API. Ocupación: verde = ocupado, gris = desocupado, ámbar = desconocido. Evidencia: verde = disponible, rosa = no disponible. Solo instantes observados.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "◇ DESCONOCIDO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 718,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "window-300"
+    },
+    {
+      "values": [
+        "15,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1920,
+      "scrollWidth": 1905,
+      "case": "responsive-1920"
+    },
+    {
+      "values": [
+        "15,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 1366,
+      "scrollWidth": 1351,
+      "case": "responsive-1366"
+    },
+    {
+      "values": [
+        "15,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 768,
+      "scrollWidth": 753,
+      "case": "responsive-768"
+    },
+    {
+      "values": [
+        "15,5 lx"
+      ],
+      "statuses": [
+        "Vigente"
+      ],
+      "source": "SIMULACIÓN · DATOS SINTÉTICOS",
+      "api": "● API ambiental verificada",
+      "empty": "Sin sensores ambientales configurados",
+      "clock": "fixture_virtual · t=0,8 s · reloj del backend; no avanza localmente",
+      "comparison": "Sin comparación temporal: APIs no verificadas o referencias temporales distintas. Las tarjetas conservan sus estados independientes.",
+      "coverage": [
+        "1 mediciones en ventana · cobertura disponible desde t=0 s · historial limitado a esta evaluación. Antes de ese instante: desconocido."
+      ],
+      "occupancy": "● OCUPADO",
+      "radar": "◇ Diagnóstico no disponible",
+      "trails": 18,
+      "controls": false,
+      "nodes": 724,
+      "width": 390,
+      "scrollWidth": 375,
+      "case": "responsive-390"
+    }
+  ],
+  "exceptions": [],
+  "evidence": "Local synthetic fixture or explicit actual synthetic app; not physical measurements"
+}

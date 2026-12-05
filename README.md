@@ -1,7 +1,7 @@
 # Smart Space Digital Twin
 
 Gemelo digital 2D: LD2450 → ESP32/ESPHome → MQTT → FastAPI → WebSocket → SVG.
-Implementado hasta **P3.3a** (adquisición ambiental modular y API, sin validación física del VEML7700; validación inicial P3.1/P3.2 satisfactoria según el usuario, ensayos físicos exhaustivos pendientes). Funciona también con simulación y replay aislado,
+Implementado hasta **P3.3c** (dashboard ambiental integrado, simulación explícita y replay; sin validación física del VEML7700; validación inicial P3.1/P3.2 satisfactoria según el usuario, ensayos físicos exhaustivos pendientes). Funciona también con simulación y replay aislado,
 sin radar, ESP32 ni Raspberry Pi. Un productor y un worker por instancia.
 
 ## Qué está implementado
@@ -33,6 +33,7 @@ Dashboard, capturas, límites de muestreo y protocolo de una persona:
 
 Arquitectura ambiental, contrato, pruebas, rendimiento y comandos:
 [Adquisición P3.3a](docs/environment-acquisition-p33a.md). [Progreso P3.3a](docs/progress-p33a.md).
+[Dashboard P3.3c](docs/environment-dashboard-p33c.md). [Progreso P3.3c](docs/progress-p33c.md).
 
 ### Hoja de ruta energética
 
@@ -40,15 +41,18 @@ Arquitectura ambiental, contrato, pruebas, rendimiento y comandos:
   validación inicial satisfactoria; fiabilidad física exhaustiva pendiente. P2 sigue aplazado.
 - **P3.3a implementada:** módulo ambiental, iluminancia lx, registro cerrado, TTL independiente,
   diagnóstico, API y replay combinado; cero sensores reales ficticios por defecto.
-- **P3.3b siguiente, no iniciado:** integración física y validación del VEML7700.
-- **P3.3c y posteriores:** visualización ambiental y otras magnitudes según validación previa.
+- **P3.3c implementada técnicamente:** dashboard ambiental, historial acotado, diagnóstico,
+  controles sintéticos y comparación temporal compatible; adelantada a P3.3b por
+  disponibilidad del hardware. Pendiente validación manual del usuario.
+- **P3.3b siguiente, no iniciado:** integración física de un VEML7700 cuando llegue el hardware.
+- **Otras magnitudes, futuras:** requieren contratos y validación propios, sin sensores ficticios.
 - **P4, futuro:** motor de decisión energética que combine ocupación estimada, lux,
   estado actual de iluminación, sensores disponibles/vigentes, umbrales configurables,
   histéresis y retardos. Debe considerar la influencia de la luz artificial en el sensor,
   control manual y políticas de respaldo ante fallos. OCCUPIED no equivale a encender.
 
-P3.3a no activa sensores ficticios como reales. Sin control de iluminación/HVAC,
-automatizaciones, despliegue en Raspberry Pi ni inicio de P3.3b/P3.3c.
+P3.3c no presenta sensores sintéticos como reales. Sin control de iluminación/HVAC,
+automatizaciones, despliegue en Raspberry Pi ni inicio de P3.3b/P4.
 
 ## Instalación reproducible en Windows
 

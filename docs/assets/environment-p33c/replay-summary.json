@@ -1,0 +1,8 @@
+{
+  "speeds": [
+    1,
+    10
+  ],
+  "identical_environment_api": true,
+  "physical_evidence": false
+}

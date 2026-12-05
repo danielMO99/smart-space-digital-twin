@@ -1,0 +1,13 @@
+{
+  "python": 382,
+  "mqtt_isolated": 23,
+  "javascript": 131,
+  "total": 536,
+  "browser_environment": 29,
+  "browser_synthetic_app": 9,
+  "browser_replay": 4,
+  "browser_p32": 46,
+  "browser_total": 88,
+  "javascript_exceptions": 0,
+  "physical_environment_validation": false
+}

@@ -56,7 +56,7 @@ export function validateOccupancy(data, response) {
     check(finite(data.pending_confirmation_remaining_s));
   }
   if(['stale','disconnected','unavailable','unsupported','invalid'].includes(data.observation_status))check(data.raw_target_count===null);
-  return {...data,evaluation_id:response?.headers?.get('X-Occupancy-Evaluation')??data.evaluation_id??null};
+  return {...data,timeline_id:response?.headers?.get('X-Smartspace-Timeline')??data.timeline_id??null,evaluation_id:response?.headers?.get('X-Occupancy-Evaluation')??data.evaluation_id??null};
 }
 
 export const duration = (value, missing='Desconocido') => !finite(value)?missing:
